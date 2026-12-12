@@ -1,0 +1,9 @@
+{
+  "candidates": 22977,
+  "missing_id": 0,
+  "invalid_point": 3682,
+  "ambiguous_or_outside": 897,
+  "no_panel": 112,
+  "duplicates": 0,
+  "retained": 18286
+}

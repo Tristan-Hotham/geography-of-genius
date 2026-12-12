@@ -1,0 +1,12 @@
+﻿# The Geography of Genius | geography-of-genius
+Where were scientists, composers, inventors and writers born relative to the population of their time?
+These hypotheses and tests are pre-specified in a written plan for the Laouenan v2 analysis before viewing its results. A separate exploratory Pantheon exercise had already shown geographic variation. The broad question is therefore informed by exploratory work. No claims of blindness to that exercise.
+
+Select numeric birth years 1850 through 1899 inclusive, a single half century within Gapminder. Count once per nonempty wikidata_code, earliest file row among qualifying rows. Use exact level3_main_occ writer, composer, inventor and the following pooled science labels
+scientist biologist chemist mathematician physicist astronomer geologist statistician computer_scientist
+Require numeric valid bplo1 longitude and bpla1 latitude strictly inside exactly one Natural Earth Admin 0 polygon. Match ADM0_A3 to a three-letter OWID code with exactly one positive population in every cohort year. Map SDS to SSD, PSX to PSE, SAH to ESH. Require all conditions together. Keep every qualifying polygon territory including zeros. Europe follows CONTINENT including all Russia. Elsewhere pools all remaining included units. No inference about IQ or causal effects.
+Report counts and recorded births per million mean residents (50 million times count divided by summed population), exact central Poisson 95% intervals treating exposure as fixed. Counts and totals are enumerations.
+H1. Europe has a higher all-field rate than elsewhere. Divide pooled European rate by pooled elsewhere rate.
+H2. The Europe to elsewhere rate ratio is higher for composers than for writers. Divide the composer ratio by the writer ratio.
+For both use log ratio Wald tests against one. SE is square root of sum of reciprocal cell counts (two H1, four H2). Use exp(log ratio plus or minus 1.959963984540054 SE) and two sided normal p. Supported if lower 95% limit above one, partly supported if estimate above one but lower limit at or below one, otherwise not supported. A zero cell makes a test unassessable. No multiplicity adjustment. No other planned tests.
+Audit source membership, geometry and aggregation for all units, then simple random sample of 150 retained IDs from sorted IDs with Python Random(73127), report Wilson 95% for discrepancy fraction. Checks concern transcription and matching only. Any additional analysis is post hoc.

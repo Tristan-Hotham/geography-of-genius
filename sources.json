@@ -1,0 +1,22 @@
+{
+  "verified.csv.gz": [
+    "https://data.sciencespo.fr/api/access/datafile/4432",
+    261545417,
+    "fe44aa6f97cf9f6c12d040137f92a9f4d0fd1f50e28f7f5d80eeae29b487828d"
+  ],
+  "pop.csv": [
+    "https://ourworldindata.org/grapher/population.csv",
+    1594182,
+    "6e72d4ffe8f0e940df60c90b13c8ad6eda85043b995b244e8b3e20b1e833b541"
+  ],
+  "pop.json": [
+    "https://ourworldindata.org/grapher/population.metadata.json",
+    4199,
+    "1eece1158e0a26fe8e10338f8a0ce8dc79d4e455e96c558415de9990bfed8842"
+  ],
+  "world.json": [
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+    838726,
+    "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+  ]
+}

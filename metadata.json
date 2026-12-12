@@ -1,0 +1,22 @@
+{
+  "title": "The Geography of Genius | Birthplaces of scientists, composers, inventors and writers, 1850\u20131899",
+  "publication_date": "2026",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "creators": [
+    {
+      "name": "Hotham, Tristan",
+      "affiliation": "Independent researcher",
+      "orcid": "0000-0003-4931-9349"
+    }
+  ],
+  "description": "Europe has 11.120 times the recorded births per resident of other included territories (95% interval 10.741 to 11.513). Unequal documentation may inflate the contrast. Missing places may shift it either way. https://maps.tristanhotham.com/geography-of-genius/ Laouenan et al., https://doi.org/10.1038/s41597-022-01369-4 (adapted, CC BY-NC-SA 4.0). Based on free material from <a href=\"https://www.gapminder.org/free-material/\">GAPMINDER.ORG</a>, CC-BY LICENSE via Our World in Data. Made with Natural Earth. I wrote the text, with drafting and editing assistance from ChatGPT (OpenAI) and Claude (Anthropic), which also helped prepare the analysis code. I reviewed and checked all text and results.",
+  "license": "cc-by-nc-sa-4.0",
+  "keywords": [
+    "historical geography",
+    "birthplaces",
+    "biographies",
+    "population"
+  ],
+  "doi": "10.5281/zenodo.25134681"
+}

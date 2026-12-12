@@ -1,0 +1,167 @@
+code,name,continent,resident_years
+AFG,Afghanistan,Asia,209627661
+AGO,Angola,Africa,144801430
+ALB,Albania,Europe,31861489
+ARE,United Arab Emirates,Asia,2138683
+ARG,Argentina,South America,115341940
+ARM,Armenia,Asia,34399895
+AUS,Australia,Oceania,102536238
+AUT,Austria,Europe,239512138
+AZE,Azerbaijan,Asia,75350935
+BDI,Burundi,Africa,79113086
+BEL,Belgium,Europe,268911008
+BEN,Benin,Africa,48608630
+BFA,Burkina Faso,Africa,101353246
+BGD,Bangladesh,Asia,1220326039
+BGR,Bulgaria,Europe,146465975
+BHS,Bahamas,North America,2159212
+BIH,Bosnia and Herzegovina,Europe,65340389
+BLR,Belarus,Europe,197433439
+BLZ,Belize,North America,1417271
+BOL,Bolivia,South America,71536144
+BRA,Brazil,South America,562998270
+BRN,Brunei,Asia,424567
+BTN,Bhutan,Asia,15138690
+BWA,Botswana,Africa,6462392
+CAF,Central African Republic,Africa,50165655
+CAN,Canada,North America,200264803
+CHE,Switzerland,Europe,137336324
+CHL,Chile,South America,109354164
+CHN,China,Asia,18797236059
+CIV,Cote d'Ivoire,Africa,62697072
+CMR,Cameroon,Africa,154320285
+COD,Democratic Republic of Congo,Africa,453572098
+COG,Congo,Africa,28342601
+COL,Colombia,South America,142474006
+CRI,Costa Rica,North America,9022102
+CUB,Cuba,North America,73484957
+CYP,Cyprus,Asia,9734982
+CZE,Czechia,Europe,398184669
+DEU,Germany,Europe,2120155531
+DJI,Djibouti,Africa,2037840
+DNK,Denmark,Europe,99335219
+DOM,Dominican Republic,North America,14550929
+DZA,Algeria,Africa,184005425
+ECU,Ecuador,South America,54799464
+EGY,Egypt,Africa,369169526
+ERI,Eritrea,Africa,31649930
+ESP,Spain,Europe,829926598
+EST,Estonia,Europe,32642572
+ETH,Ethiopia,Africa,904190050
+FIN,Finland,Europe,99740266
+FJI,Fiji,Oceania,6546337
+FRA,France,Europe,1916652606
+GAB,Gabon,Africa,17332803
+GBR,United Kingdom,Europe,1656829223
+GEO,Georgia,Asia,88827441
+GHA,Ghana,Africa,114051414
+GIN,Guinea,Africa,62885502
+GMB,Gambia,Africa,6796714
+GNB,Guinea-Bissau,Africa,12221332
+GNQ,Equatorial Guinea,Africa,6327638
+GRC,Greece,Europe,194950649
+GTM,Guatemala,North America,57664045
+GUY,Guyana,South America,10627778
+HND,Honduras,North America,19556497
+HRV,Croatia,Europe,100157530
+HTI,Haiti,North America,61928024
+HUN,Hungary,Europe,303177362
+IDN,Indonesia,Asia,1442095681
+IND,India,Asia,12811822801
+IRN,Iran,Asia,429574534
+IRQ,Iraq,Asia,82450049
+ISL,Iceland,Europe,3468116
+ISR,Israel,Asia,13717078
+ITA,Italy,Europe,1429162439
+JAM,Jamaica,North America,27165323
+JOR,Jordan,Asia,13038737
+JPN,Japan,Asia,1824705197
+KAZ,Kazakhstan,Asia,167754988
+KEN,Kenya,Africa,190076203
+KGZ,Kyrgyzstan,Asia,43990386
+KHM,Cambodia,Asia,122674333
+KOR,South Korea,Asia,482250332
+KWT,Kuwait,Asia,4323479
+LAO,Laos,Asia,44233185
+LBN,Lebanon,Asia,23317143
+LBR,Liberia,Africa,19981590
+LBY,Libya,Africa,18311912
+LKA,Sri Lanka,Asia,142671534
+LSO,Lesotho,Africa,10550340
+LTU,Lithuania,Europe,88670367
+LUX,Luxembourg,Europe,10336146
+LVA,Latvia,Europe,73250638
+MAR,Morocco,Africa,183423752
+MDA,Moldova,Europe,59236667
+MDG,Madagascar,Africa,137775047
+MEX,Mexico,North America,498398462
+MKD,North Macedonia,Europe,32103199
+MLI,Mali,Africa,92809765
+MMR,Myanmar,Asia,250313310
+MNE,Montenegro,Europe,15226246
+MNG,Mongolia,Asia,33551694
+MOZ,Mozambique,Africa,227999144
+MRT,Mauritania,Africa,15839585
+MWI,Malawi,Africa,106604160
+MYS,Malaysia,Asia,52270151
+NAM,Namibia,Africa,7779931
+NER,Niger,Africa,56762783
+NGA,Nigeria,Africa,786493518
+NIC,Nicaragua,North America,19895643
+NLD,Netherlands,Europe,194946868
+NOR,Norway,Europe,90271380
+NPL,Nepal,Asia,236973086
+NZL,New Zealand,Oceania,19919822
+OMN,Oman,Asia,18088275
+PAK,Pakistan,Asia,818602407
+PAN,Panama,North America,9077061
+PER,Peru,South America,148519264
+PHL,Philippines,Asia,256100428
+PNG,Papua New Guinea,Oceania,40082819
+POL,Poland,Europe,914485953
+PRK,North Korea,Asia,243997320
+PRT,Portugal,Europe,224758535
+PRY,Paraguay,South America,20256701
+PSE,Palestine,Asia,10870980
+QAT,Qatar,Asia,725756
+ROU,Romania,Europe,471999450
+RUS,Russia,Europe,2597355944
+RWA,Rwanda,Africa,77485822
+SAU,Saudi Arabia,Asia,109123408
+SDN,Sudan,Africa,246202818
+SEN,Senegal,Africa,56505851
+SLB,Solomon Islands,Oceania,5147953
+SLE,Sierra Leone,Africa,45816770
+SLV,El Salvador,North America,29090482
+SOM,Somalia,Africa,73822777
+SRB,Serbia,Europe,98398879
+SSD,South Sudan,Africa,75489622
+SUR,Suriname,South America,4339890
+SVK,Slovakia,Europe,130856943
+SVN,Slovenia,Europe,37962051
+SWE,Sweden,Europe,215528430
+SWZ,Eswatini,Africa,4263317
+SYR,Syria,Asia,80593386
+TCD,Chad,Africa,92619748
+TGO,Togo,Africa,30649390
+THA,Thailand,Asia,304732705
+TJK,Tajikistan,Asia,38480471
+TKM,Turkmenistan,Asia,30435380
+TLS,East Timor,Asia,13476658
+TTO,Trinidad and Tobago,North America,7818866
+TUN,Tunisia,Africa,72698418
+TUR,Turkey,Asia,611431376
+TWN,Taiwan,Asia,119231482
+TZA,Tanzania,Africa,266476824
+UGA,Uganda,Africa,170703661
+UKR,Ukraine,Europe,934632283
+URY,Uruguay,South America,21950604
+USA,United States,North America,2293893985
+UZB,Uzbekistan,Asia,157987609
+VEN,Venezuela,South America,94896470
+VNM,Vietnam,Asia,487469502
+VUT,Vanuatu,Oceania,2372122
+YEM,Yemen,Asia,142149637
+ZAF,South Africa,Africa,197975944
+ZMB,Zambia,Africa,80502790
+ZWE,Zimbabwe,Africa,43186903
