@@ -1,0 +1,7 @@
+# Coordinates (P625) of countries, sovereign states, historical countries and empires: birth points that coincide with
+# one of these are area centroids, not birthplaces.
+SELECT DISTINCT ?c ?coord ?lab WHERE {
+  VALUES ?k { wd:Q6256 wd:Q3624078 wd:Q3024240 wd:Q48349 wd:Q1250464 wd:Q417175 wd:Q7275 wd:Q10711424 }
+  ?c wdt:P31 ?k ; wdt:P625 ?coord .
+  OPTIONAL { ?c rdfs:label ?lab . FILTER(LANG(?lab) = "en") }
+}

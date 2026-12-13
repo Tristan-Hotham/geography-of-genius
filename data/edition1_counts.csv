@@ -1,0 +1,167 @@
+code,name,continent,resident_years_1850_1899,science,writer,composer,inventor
+AFG,Afghanistan,Asia,209627661,0,0,0,0
+AGO,Angola,Africa,144801430,0,1,0,0
+ALB,Albania,Europe,31861489,0,5,1,0
+ARE,United Arab Emirates,Asia,2138683,0,0,0,0
+ARG,Argentina,South America,115341940,12,68,69,0
+ARM,Armenia,Asia,34399895,0,4,2,0
+AUS,Australia,Oceania,102536238,49,52,14,6
+AUT,Austria,Europe,239512138,205,226,177,9
+AZE,Azerbaijan,Asia,75350935,3,9,4,0
+BDI,Burundi,Africa,79113086,0,0,0,0
+BEL,Belgium,Europe,268911008,62,121,67,6
+BEN,Benin,Africa,48608630,0,1,0,0
+BFA,Burkina Faso,Africa,101353246,0,0,0,0
+BGD,Bangladesh,Asia,1220326039,4,22,1,0
+BGR,Bulgaria,Europe,146465975,15,20,11,1
+BHS,Bahamas,North America,2159212,0,0,0,0
+BIH,Bosnia and Herzegovina,Europe,65340389,1,14,0,1
+BLR,Belarus,Europe,197433439,24,35,4,3
+BLZ,Belize,North America,1417271,0,0,0,0
+BOL,Bolivia,South America,71536144,0,15,3,0
+BRA,Brazil,South America,562998270,19,249,63,2
+BRN,Brunei,Asia,424567,0,0,0,0
+BTN,Bhutan,Asia,15138690,0,0,0,0
+BWA,Botswana,Africa,6462392,0,0,0,0
+CAF,Central African Republic,Africa,50165655,0,0,0,0
+CAN,Canada,North America,200264803,64,85,47,9
+CHE,Switzerland,Europe,137336324,138,165,62,12
+CHL,Chile,South America,109354164,3,51,18,0
+CHN,China,Asia,18797236059,26,31,4,0
+CIV,Cote d'Ivoire,Africa,62697072,0,0,0,0
+CMR,Cameroon,Africa,154320285,0,0,0,0
+COD,Democratic Republic of Congo,Africa,453572098,0,0,0,0
+COG,Congo,Africa,28342601,0,0,0,0
+COL,Colombia,South America,142474006,3,25,8,0
+CRI,Costa Rica,North America,9022102,0,20,1,0
+CUB,Cuba,North America,73484957,4,25,22,0
+CYP,Cyprus,Asia,9734982,0,0,0,0
+CZE,Czechia,Europe,398184669,135,249,127,7
+DEU,Germany,Europe,2120155531,1450,1267,478,93
+DJI,Djibouti,Africa,2037840,0,0,0,0
+DNK,Denmark,Europe,99335219,49,73,53,5
+DOM,Dominican Republic,North America,14550929,2,9,11,0
+DZA,Algeria,Africa,184005425,2,21,4,0
+ECU,Ecuador,South America,54799464,2,19,4,0
+EGY,Egypt,Africa,369169526,1,14,3,0
+ERI,Eritrea,Africa,31649930,0,0,0,0
+ESP,Spain,Europe,829926598,63,503,141,4
+EST,Estonia,Europe,32642572,19,30,9,0
+ETH,Ethiopia,Africa,904190050,0,0,0,0
+FIN,Finland,Europe,99740266,36,57,29,3
+FJI,Fiji,Oceania,6546337,0,0,0,0
+FRA,France,Europe,1916652606,453,869,290,34
+GAB,Gabon,Africa,17332803,0,0,0,0
+GBR,United Kingdom,Europe,1656829223,551,520,184,35
+GEO,Georgia,Asia,88827441,13,18,7,0
+GHA,Ghana,Africa,114051414,0,1,0,0
+GIN,Guinea,Africa,62885502,0,0,0,0
+GMB,Gambia,Africa,6796714,0,0,0,0
+GNB,Guinea-Bissau,Africa,12221332,0,0,0,0
+GNQ,Equatorial Guinea,Africa,6327638,0,0,0,0
+GRC,Greece,Europe,194950649,5,25,7,0
+GTM,Guatemala,North America,57664045,0,7,6,0
+GUY,Guyana,South America,10627778,0,0,1,0
+HND,Honduras,North America,19556497,1,5,0,0
+HRV,Croatia,Europe,100157530,9,35,12,2
+HTI,Haiti,North America,61928024,0,4,3,0
+HUN,Hungary,Europe,303177362,57,50,55,8
+IDN,Indonesia,Asia,1442095681,7,12,4,1
+IND,India,Asia,12811822801,33,145,9,0
+IRN,Iran,Asia,429574534,0,11,5,0
+IRQ,Iraq,Asia,82450049,2,1,1,0
+ISL,Iceland,Europe,3468116,2,9,2,1
+ISR,Israel,Asia,13717078,0,4,0,0
+ITA,Italy,Europe,1429162439,344,480,295,20
+JAM,Jamaica,North America,27165323,1,2,0,1
+JOR,Jordan,Asia,13038737,0,0,0,0
+JPN,Japan,Asia,1824705197,68,54,15,6
+KAZ,Kazakhstan,Asia,167754988,1,1,1,0
+KEN,Kenya,Africa,190076203,0,0,0,0
+KGZ,Kyrgyzstan,Asia,43990386,0,2,0,0
+KHM,Cambodia,Asia,122674333,0,2,0,0
+KOR,South Korea,Asia,482250332,0,4,0,0
+KWT,Kuwait,Asia,4323479,0,0,0,0
+LAO,Laos,Asia,44233185,0,0,0,0
+LBN,Lebanon,Asia,23317143,0,8,1,1
+LBR,Liberia,Africa,19981590,0,0,0,0
+LBY,Libya,Africa,18311912,0,0,0,0
+LKA,Sri Lanka,Asia,142671534,0,3,0,0
+LSO,Lesotho,Africa,10550340,0,0,0,0
+LTU,Lithuania,Europe,88670367,13,26,14,1
+LUX,Luxembourg,Europe,10336146,4,4,7,0
+LVA,Latvia,Europe,73250638,14,42,14,2
+MAR,Morocco,Africa,183423752,0,3,0,0
+MDA,Moldova,Europe,59236667,12,6,5,0
+MDG,Madagascar,Africa,137775047,0,0,0,0
+MEX,Mexico,North America,498398462,12,61,27,0
+MKD,North Macedonia,Europe,32103199,1,6,1,0
+MLI,Mali,Africa,92809765,0,0,0,0
+MMR,Myanmar,Asia,250313310,0,5,1,0
+MNE,Montenegro,Europe,15226246,0,4,1,0
+MNG,Mongolia,Asia,33551694,1,0,0,0
+MOZ,Mozambique,Africa,227999144,0,1,0,0
+MRT,Mauritania,Africa,15839585,0,0,0,0
+MWI,Malawi,Africa,106604160,0,0,0,0
+MYS,Malaysia,Asia,52270151,2,1,0,0
+NAM,Namibia,Africa,7779931,0,0,0,0
+NER,Niger,Africa,56762783,0,0,0,0
+NGA,Nigeria,Africa,786493518,0,0,1,0
+NIC,Nicaragua,North America,19895643,1,2,2,0
+NLD,Netherlands,Europe,194946868,99,79,37,2
+NOR,Norway,Europe,90271380,43,82,24,5
+NPL,Nepal,Asia,236973086,0,0,0,0
+NZL,New Zealand,Oceania,19919822,16,9,3,3
+OMN,Oman,Asia,18088275,0,0,0,0
+PAK,Pakistan,Asia,818602407,2,5,0,0
+PAN,Panama,North America,9077061,0,9,1,0
+PER,Peru,South America,148519264,4,28,16,0
+PHL,Philippines,Asia,256100428,3,20,6,1
+PNG,Papua New Guinea,Oceania,40082819,0,0,0,0
+POL,Poland,Europe,914485953,306,288,119,15
+PRK,North Korea,Asia,243997320,0,2,0,0
+PRT,Portugal,Europe,224758535,21,134,15,1
+PRY,Paraguay,South America,20256701,0,10,3,0
+PSE,Palestine,Asia,10870980,1,4,0,0
+QAT,Qatar,Asia,725756,0,0,0,0
+ROU,Romania,Europe,471999450,61,97,42,8
+RUS,Russia,Europe,2597355944,329,260,112,16
+RWA,Rwanda,Africa,77485822,0,0,0,0
+SAU,Saudi Arabia,Asia,109123408,0,0,0,0
+SDN,Sudan,Africa,246202818,0,0,0,0
+SEN,Senegal,Africa,56505851,0,2,0,0
+SLB,Solomon Islands,Oceania,5147953,0,0,0,0
+SLE,Sierra Leone,Africa,45816770,0,0,0,0
+SLV,El Salvador,North America,29090482,0,2,1,0
+SOM,Somalia,Africa,73822777,0,0,0,0
+SRB,Serbia,Europe,98398879,14,32,19,2
+SSD,South Sudan,Africa,75489622,0,0,0,0
+SUR,Suriname,South America,4339890,0,3,1,1
+SVK,Slovakia,Europe,130856943,14,30,10,4
+SVN,Slovenia,Europe,37962051,13,33,11,1
+SWE,Sweden,Europe,215528430,137,420,81,27
+SWZ,Eswatini,Africa,4263317,0,0,0,0
+SYR,Syria,Asia,80593386,0,6,0,0
+TCD,Chad,Africa,92619748,0,0,0,0
+TGO,Togo,Africa,30649390,0,0,0,0
+THA,Thailand,Asia,304732705,0,1,1,0
+TJK,Tajikistan,Asia,38480471,0,0,0,0
+TKM,Turkmenistan,Asia,30435380,0,1,0,0
+TLS,East Timor,Asia,13476658,0,0,0,0
+TTO,Trinidad and Tobago,North America,7818866,0,2,1,0
+TUN,Tunisia,Africa,72698418,0,4,0,0
+TUR,Turkey,Asia,611431376,7,23,10,0
+TWN,Taiwan,Asia,119231482,0,0,0,0
+TZA,Tanzania,Africa,266476824,0,0,0,0
+UGA,Uganda,Africa,170703661,0,0,0,0
+UKR,Ukraine,Europe,934632283,118,131,74,6
+URY,Uruguay,South America,21950604,3,25,4,0
+USA,United States,North America,2293893985,745,730,364,165
+UZB,Uzbekistan,Asia,157987609,0,5,0,0
+VEN,Venezuela,South America,94896470,2,19,19,0
+VNM,Vietnam,Asia,487469502,0,1,0,0
+VUT,Vanuatu,Oceania,2372122,0,0,0,0
+YEM,Yemen,Asia,142149637,0,1,0,0
+ZAF,South Africa,Africa,197975944,7,10,3,1
+ZMB,Zambia,Africa,80502790,0,0,0,0
+ZWE,Zimbabwe,Africa,43186903,0,0,0,0

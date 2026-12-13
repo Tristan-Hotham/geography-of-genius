@@ -1,0 +1,44 @@
+{
+ "title": "The Geography of Genius (second edition): where recorded scientists, writers, composers and inventors were born, 1500 to 1949",
+ "upload_type": "publication",
+ "publication_type": "workingpaper",
+ "publication_date": "2026",
+ "version": "2",
+ "creators": [
+  {
+   "name": "Hotham, Tristan",
+   "affiliation": "Independent researcher",
+   "orcid": "0000-0003-4931-9349"
+  }
+ ],
+ "description": "<p>Second edition. Where were the scientists, writers, composers and inventors recorded in a large database of notable people born, per head of the population of their own time, 1500 to 1949? 81,319 people, by half century, in present-day countries, 100 km hexagons and European towns.</p><p>Europe recorded about 64 times elsewhere's births per head for people born in the 1700s and about 5.0 times for 1900 to 1949 (elsewhere's population before 1800 is a rough estimate). The database was built from seven Wikipedia editions and Wikidata. Capitals and university towns recorded about 1.5 times towns of their size in the same country and half century. Counting only people in a non-European-language Wikipedia cuts the gap for births 1850 to 1899 from about 11 to 7.0 times. The first edition's two planned tests are recomputed exactly.</p><p>Counts are of recorded notable people. The source was built from seven Wikipedia editions (English, French, German, Italian, Spanish, Portuguese and Swedish) plus Wikidata, so it measures who is written about in those languages, which favours Europe, the Americas, Sweden and men. Borders are today's; Europe is Natural Earth's continent, with all of Russia and without Turkey; a birthplace is not where a life's work was done; populations before 1900 are modelled estimates, and outside Europe before 1800 rough ones. Random check of 150 people against Wikidata: 5 with a clear error (3.3%; 95% interval 1.4% to 7.6%); an independent review's random check of 100 found 4 (4.0%; 1.6% to 9.8%). Both are AI-assisted readings, to be reviewed by the author before release. Edition one's check: 0 of 150.</p><p>Interactive map: <a href=\"https://maps.tristanhotham.com/geography-of-genius/\">https://maps.tristanhotham.com/geography-of-genius/</a></p><p>Data: Laouenan, M., Bhargava, P., Eyméoud, J.-B., Gergaud, O., Plique, G. and Wasmer, E. (2022). A cross-verified database of notable people, 3500BC-2018AD. Scientific Data 9, 290. https://doi.org/10.1038/s41597-022-01369-4. Data: https://doi.org/10.21410/7E4/RDAG3O, version 2.2. Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Filtered, geographically assigned and aggregated.</p>",
+ "license": "cc-by-nc-sa-4.0",
+ "notes": "I wrote the text, with drafting and editing assistance from ChatGPT (OpenAI) and Claude (Anthropic), which also helped prepare the analysis code. I reviewed and checked all text and results.",
+ "doi_all_versions": "10.5281/zenodo.25134680",
+ "keywords": [
+  "historical geography",
+  "notable people",
+  "birthplaces",
+  "population",
+  "Wikipedia",
+  "documentation bias"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://maps.tristanhotham.com/geography-of-genius/",
+   "relation": "isSupplementedBy"
+  },
+  {
+   "identifier": "https://github.com/Tristan-Hotham/geography-of-genius",
+   "relation": "isSupplementedBy"
+  },
+  {
+   "identifier": "10.5281/zenodo.25134681",
+   "relation": "isNewVersionOf"
+  },
+  {
+   "identifier": "10.1038/s41597-022-01369-4",
+   "relation": "references"
+  }
+ ]
+}

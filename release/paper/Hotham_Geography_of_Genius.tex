@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Source Serif 4}[Path=/root/.fonts/,UprightFont=SourceSerif4-Regular.ttf,BoldFont=SourceSerif4-Semibold.ttf,ItalicFont=SourceSerif4-It.ttf,BoldItalicFont=SourceSerif4-SemiboldIt.ttf]
+\setmonofont{IBM Plex Mono}[Path=/root/.fonts/,UprightFont=IBMPlexMono-Regular.ttf]
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx,booktabs,float,microtype,xurl,ragged2e}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Geography of Genius (second edition)},pdfauthor={Dr Tristan Hotham}}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\floatpagefraction}{0.8}
+\title{\textbf{The Geography of Genius}\\[4pt]\large Where recorded scientists, writers, composers and inventors were born, 1500 to 1949, against the population of their time. Second edition}
+\author{Dr Tristan Hotham\\Independent researcher}
+\date{2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Where were the scientists, writers, composers and inventors recorded in a large database of notable people born, per head of the population of their own time? This second edition follows 81,319 people born from 1500 to 1949, by half century, in present-day countries, 100 km hexagons and European towns, against modelled populations of the time. The database was built from seven Wikipedia editions (English, French, German, Italian, Spanish, Portuguese and Swedish) and Wikidata, so it measures who is written about in those languages. The first edition's two planned tests reproduce exactly (Europe against elsewhere for births 1850 to 1899: about 11 times, 3.3 to 39 when countries are resampled; composers no more European than writers). Four extension tests were pre-specified in a second written plan after those results were known. Europe's recorded lead fell from about 64 times for births in the 1700s to about 5.0 times for births in 1900 to 1949 (ratio 0.079, 0.054 to 0.13; supported; elsewhere's population before 1800 is a rough estimate). Capitals and university towns recorded about 1.5 times the births of towns of the same size in the same country and period (1.4 to 1.6; supported). Counting only people in three or more Wikipedia language editions did not shrink Europe's lead (1.0, 0.76 to 1.3; not supported), but counting only people found in a non-European-language edition cut it to about 7.0 times. Composers were not clearly more concentrated than scientists (not supported). The record measures who is written about, not ability. Random check of 150 people against Wikidata: 5 with a clear error (3.3\%; 95\% interval 1.4\% to 7.6\%); an independent review's random check of 100 found 4 (4.0\%; 1.6\% to 9.8\%). Both are AI-assisted readings, to be reviewed by the author before release. Edition one's check: 0 of 150.
+\end{abstract}
+\noindent Paper, data and code: \url{https://doi.org/10.5281/zenodo.25134680}\quad Interactive map: \url{https://maps.tristanhotham.com/geography-of-genius/}
+
+\section{Introduction}
+
+Where were the people whom later writers judged worth recording born? The question is old, and in the last decade large biographical databases built from Wikipedia and Wikidata have made it possible to count hundreds of thousands of people at once (Schich et al. 2014; Yu et al. 2016; Laouenan et al. 2022; Serafinelli and Tabellini 2022). These counts are easy to misread. They are counts of who is written about, by whom, and in which languages; they are not measures of ability, and they are not counts of the talented.
+
+The title borrows a familiar phrase. There is no test of genius in these data: they count people whom later writers chose to record, and say nothing about ability or talent. The phrase is kept because it names a long tradition of counting eminent people by place, and because the study's purpose is to show how much of that tradition's map is a map of records.
+
+This paper asks a narrower question. For scientists, writers, composers and inventors in the cross-verified database of notable people (Laouenan et al. 2022), where were they born, per head of the population of their own time, from 1500 to 1949? It follows that question over time, below the level of countries, across the four fields, and through the documentation of the source itself.
+
+The first edition of this study (Hotham 2026, edition one) looked at one cohort, people born 1850 to 1899, by country. Its two planned tests found that Europe recorded about 11 times the births per resident of elsewhere and that composers were no more European than writers. This second edition keeps those tests and reproduces them exactly (section 4). It then adds nine half-century cohorts from 1500 to 1949, each against the population of its time; 100 km hexagons and European towns below the level of countries; maps for each field; where people died; women's share; and a direct measure of how the source's language coverage shapes the European lead. It also replaces the first edition's three-decimal headline with intervals that allow for clustering by country, which are much wider. The extension tests were pre-specified in a second written plan after the first edition's results were known, and before any extension result was computed. An independent review of a first build of this edition found that the source's inclusion rule had been misdescribed, that the town comparisons did not allow for country and that some town coordinates were wrong; all three are corrected here.
+
+The main findings are these. Europe's recorded lead per head was very large in every period, about 150 times for births in 1500 to 1549 and about 64 times for births in the 1700s, and it narrowed to about 5.0 times for births in 1900 to 1949; the early multiples rest on rough estimates of the population outside Europe. Inside Europe, capitals and university towns recorded about 1.5 times the births of other towns of the same size in the same country and period. Allowing for country, a few university and court towns (Königsberg (Kaliningrad), Oxford, Vyborg (Viipuri), Cambridge, Tübingen, Göttingen) recorded several times what their size predicts. Requiring that a person appears in three or more Wikipedia language editions does not shrink Europe's lead; counting only people found in a non-European-language edition shrinks it by about a third. Composers were not clearly more concentrated than scientists.
+
+\section{Data}
+
+\subsection{People}
+
+The source is version 2.2 of the cross-verified database of notable people (Laouenan et al. 2022), which merges biographical information from several Wikipedia language editions and Wikidata for about 2.29 million people. Each record carries a Wikidata identifier, birth and death years, sex as recorded, a main occupation coded from the text of the biographies at three levels of detail, the coordinates of the birthplace and place of death where known, and the list of Wikipedia editions that hold an article about the person. The file was read in place once and filtered to everyone with a numeric birth year from 1490 to 1959.
+
+The four fields are those of edition one, by exact main-occupation label: science (scientist, biologist, chemist, mathematician, physicist, astronomer, geologist, statistician and computer scientist, pooled), writer, composer and inventor. Neighbouring labels such as poet, novelist, engineer or physician are not included, so the counts are of people whose main recorded occupation is one of these exact labels. The extension keeps births from 1500 to 1949, one row per Wikidata identifier, and drops 15 people whose birth is known only to the century. Of 100,181 people, 18,852 have no usable birth point and 81,319 remain with a point in a present-day country: 26,801 scientists, 37,075 writers, 15,914 composers and 1,529 inventors. Births after 1949 are left out: many of those people are alive, careers are unfinished, and the source's coverage of living people differs from its coverage of the dead.
+
+The database is not a sample of anything, and its inclusion rule shapes every result. Laouenan and colleagues built it by collecting the biographies in seven Wikipedia editions, English, French, German, Italian, Spanish, Portuguese and Swedish, and matching them with Wikidata; they then cross-checked dates, places and occupations between sources. A person written about only in, say, Norwegian, Dutch, Russian, Chinese or Japanese is therefore almost never in the record. The data confirm this: of the 30,430 people in the four fields who appear in only one Wikipedia edition, all but 7 are in one of the seven. The rule raises Europe against elsewhere, favours the Spanish- and Portuguese-speaking Americas, and favours Sweden over the other Nordic countries; section 5.2 measures the last of these. The archive's metadata states CC BY-SA 4.0, while the licence file bundled with the data states CC BY-NC-SA 4.0; as in edition one, this study follows the stricter bundled licence for every derived file that holds rows or aggregates from the database.
+
+\subsection{Population of the time}
+
+Three denominators are used, all estimates before 1900. For countries, Our World in Data's historical population series, which uses HYDE 3.3 (Klein Goldewijk et al. 2017) before 1800 and Gapminder from 1800, was interpolated log-linearly by year and summed over the fifty years of each cohort to give person-years. For hexagons, HYDE 3.3 gridded population counts (Klein Goldewijk 2024) for 1500, 1600, 1700, 1750, 1800, 1850, 1900 and 1950 were read from a public mirror of the HYDE files by HTTP range requests, summed from 5 arc-minute cells to 0.25 degrees, and interpolated in the same way. For towns, Buringh's estimates of the population of 2,162 European towns and cities at 1500, 1550 and every fifty years to 1950 (Buringh 2021) give person-years as fifty times the mean of the start and end populations. Buringh marks many values as imputed or proxied; they are kept. A global series of city sizes (Reba et al. 2016) covers only large cities and states no licence for its files, so it was not used.
+
+\subsection{Places}
+
+Countries are today's, from Natural Earth's 1:10m polygons, with points just off the coast given to the nearest country within 25 km. Europe is Natural Earth's continent of that name, including all of Russia, as in edition one. Hexagons are 100 km in circumradius (about 26,000 square kilometres) on the Equal Earth projection, so all have the same area. A birth belongs to a European town when its point lies within a radius that grows with the town's size (3 km plus half the square root of its 1900 population in thousands, kept between 5 and 20 km), to the nearest such town relative to its radius. Outside Europe, births are named by the nearest GeoNames town of 5,000 or more people today, for counts only. Capitals are the capitals of countries, sovereign states and historical countries in Wikidata whose dates cover the middle of the half century; university towns are those within 10 km of a Wikidata university founded by the middle of the half century.
+
+\section{Methods}
+
+The rate is recorded births per million mean residents in the half century, that is fifty million times the births divided by the person-years; town rates are per 100,000. A hexagon is shaded by rate only with at least five births in the period and field; with one to four it is hatched, and the legend of every map says so. Country and town top lists need at least twenty and five births respectively, countries at least a million residents, and hexagons at least 100,000 residents and ten births (the last two are deviations, section 8). A town's expected births come from a Poisson model of town-periods with log person-years as offset, a quadratic in log population and country by half-century effects; the version without country effects, which the plan described, is kept as a labelled comparison.
+
+Edition one's two tests (H1 and H2) were recomputed exactly as its plan wrote them, from the same three pinned files, with log rate-ratio Wald intervals. The extension's four tests (E1 to E4) follow a second written plan (PLAN\_2.md), whose SHA-256 hash was recorded before any extension result. Intervals for E1 and E3 resample whole present-day countries with replacement, separately within Europe and elsewhere (2,000 draws, percentile intervals; Efron and Tibshirani 1993); E2 uses a Poisson model with standard errors clustered by country (Cameron et al. 2008); E4 resamples countries 1,000 times. A test is supported when its 95\% interval excludes the null in the stated direction, read from unrounded bounds.
+
+E1 compares Europe's rate ratio to elsewhere for births in 1900 to 1949 with the same ratio for the two 1700s cohorts pooled. E2 fits a Poisson model to European town-periods with at least 5,000 residents at the start, with fixed effects for country by period, log population and its square, and one indicator for a capital or university town. E3 divides Europe's ratio among people in at least three Wikipedia language editions by the ratio among all people, for edition one's exact cohort and territories. E4 compares the concentration of composers and scientists across hexagons, measured by the Gini coefficient of births against population; because a field with fewer records looks more concentrated by chance, the larger field is randomly thinned to the size of the smaller twenty times before the comparison.
+
+Three choices in the methods matter more than the rest. The first is the interval. Births of recorded people are not independent events: they cluster in families, institutions and countries, and a country's record is shaped by the size and habits of its own Wikipedia editions. Treating each person as an independent Poisson count gives intervals that are far too narrow. Resampling whole countries is the simplest way to let the interval reflect how much the answer depends on which countries happen to be in the data. With few large clusters this is itself an approximation, and some country-resampled intervals are wide and lopsided. The second is the minimum sample. A hexagon with one recorded birth and a small population can show an enormous rate; the hatching rule keeps such hexagons visible as places where something was recorded without colouring them by a rate the data cannot support. The third is the size matching in E4. A Gini coefficient computed from a few hundred births across thousands of hexagons is high by construction, because most hexagons have none. Thinning the larger field to the smaller one's count compares like with like; without it, composers, the smaller field in most periods, would look more concentrated simply because there are fewer of them.
+
+Every country-period cell and every town in any top list was recomputed from the source rows by separate code (prepared polygons rather than a spatial index; brute-force distances rather than a tree). All 9,097 cells agree. The audit reuses Buringh's coordinates, so it could not catch the town coordinate errors that the independent review found; those were found by matching each town's name to GeoNames and are corrected (section 8). A random sample of 150 people was drawn with a new seed after the analysis code was hashed (qa/code\_frozen\_for\_check.sha256) and compared with each person's Wikidata entry. The hash records the code at the draw; later changes (D1 to D5 below, and file formats) did not change the set of people retained, and the same seed redraws the same 150. An independent review drew 100 more. Both checks are AI-assisted readings, to be reviewed by the author before release.
+
+\section{Edition one's planned tests, recomputed}
+
+\begin{table}[htbp]\centering\footnotesize\caption{Edition one's two planned tests, published and recomputed from the same inputs.}\begin{tabular}{lllr}\toprule
+Test & Published & Recomputed & Verdict\\\midrule
+H1: Europe / elsewhere, 1850--99 & 11.120 (10.741 to 11.513) & 11.120 (10.741 to 11.513) & supported\\
+H2: composers / writers & 1.014 (0.923 to 1.114) & 1.014 (0.923 to 1.114) & partly supported\\
+\bottomrule\end{tabular}\end{table}
+
+Both tests reproduce to the third decimal: 18,286 people in 166 territories, with the same exclusions. Two things change in how they should be read. First, the Wald interval for H1 treats every person as an independent draw. People cluster within countries, and the ratio depends heavily on a few very large countries (China and India above all, whose populations dominate the denominator elsewhere). Resampling whole countries gives an interval of 3.3 to 39 around the same estimate. The honest headline is that Europe recorded about 11 times as many of these births per head, give or take a factor of three, not 11.120 times. Second, edition one's rule called H2 partly supported because the estimate was above one. With an interval of 0.923 to 1.114 and a two-sided p of 0.77, the plain reading is that composers and writers were equally European.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_ed1.png}\caption{Edition one's tests recomputed. Left: H1 with the planned interval and with countries resampled. Right: Europe's ratio to elsewhere for composers and writers.}\label{fig:fig_ed1}\end{figure}
+
+\section{Results}
+
+\subsection{Over time: Europe's lead narrowed after 1700}
+
+\begin{table}[htbp]\centering\footnotesize\caption{Recorded births in the four fields and rates per million mean residents per half century, Europe against elsewhere, today's countries. Intervals resample countries.}\begin{tabular}{lrrrrr}\toprule
+Born & Europe & Elsewhere & Rate, Europe & Rate, elsewhere & Ratio (95\% interval)\\\midrule
+1500--1549 & 613 & 20 & 7.52 & 0.049 & 150 (68 to 280)\\
+1550--1599 & 912 & 26 & 9.84 & 0.064 & 150 (70 to 280)\\
+1600--1649 & 987 & 25 & 9.70 & 0.058 & 170 (81 to 360)\\
+1650--1699 & 1,052 & 28 & 9.73 & 0.061 & 160 (55 to 390)\\
+1700--1749 & 1,992 & 83 & 15.24 & 0.158 & 97 (32 to 240)\\
+1750--1799 & 3,289 & 253 & 19.49 & 0.368 & 53 (12 to 200)\\
+1800--1849 & 7,190 & 1,320 & 32.07 & 1.485 & 22 (4.5 to 120)\\
+1850--1899 & 14,568 & 4,527 & 44.53 & 4.254 & 10 (3.2 to 35)\\
+1900--1949 & 26,503 & 17,167 & 56.54 & 11.259 & 5.0 (2.0 to 14)\\
+\bottomrule\end{tabular}\end{table}
+
+Europe's recorded rate rose from 7.5 per million residents per half century for people born 1500 to 1549 to 57 for people born 1900 to 1949. Elsewhere it rose far faster, from 0.05 to 11.3, so the ratio fell. Until 1700 it stayed at about 150 times; it then fell in every half century. E1 is supported: the ratio of the 1900 to 1949 multiple to the 1700s multiple is 0.079 (95\% interval 0.054 to 0.13), from about 64 times (17 to 210) to about 5.0 times (2.0 to 14). The fall is common to all four fields (Figure~\ref{fig:fig_e1}). Much of it comes from the Americas: elsewhere's recorded births in 1900 to 1949 are dominated by the United States, Latin America and Canada, which are settler societies whose records are written largely in European languages.
+
+By field, the 1700s multiples were largest for composers and scientists and smallest for writers, whose records outside Europe begin earlier, for example in Latin America. For births in 1900 to 1949 the four fields converge on about 4.8 (scientists), 5.5 (writers), 4.4 (composers) and 2.8 (inventors). Inventors are the one field where Europe's lead was modest for most of the period, mainly because the United States records many inventors born after 1800.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_e1.png}\caption{Europe's recorded births per head as a multiple of elsewhere's, by half century of birth.}\label{fig:fig_e1}\end{figure}
+
+The maps show the same story from the inside (Figure~\ref{fig:fig_periods}). Before 1650 the recorded births form a narrow band from the Low Countries through the Rhineland and Switzerland to northern Italy, with outliers in Spain and Portugal. The band widens to France, Britain and the German lands in the 1700s and to Scandinavia, the Habsburg lands and Russia after 1800. The centre of recorded births, the mean of the birth points on the globe, moved from 47°N 8°E for the 1500 to 1549 cohort to 55°N 8°W for the 1900 to 1949 cohort: north-west by about 1,400 km, from the Upper Rhine to the sea off western Ireland, pulled west by the Americas (Figure~\ref{fig:fig_centre}). The same centre computed for HYDE population stayed in Central Asia, between 36°N to 45°N, 68°E to 78°E.
+
+Two features of the maps need care in reading. Hexagons on coasts hold sea as well as land, so their population is that of a strip of coast and their rate can be high where a port city's births and residents fall in one hexagon. And hatched hexagons are not empty: they are places where one to four people were recorded, too few to rate. In the early periods most of Europe outside the core band is hatched rather than blank, which shows that the record reaches almost everywhere in Europe but thinly. Blank land means no recorded birth in that field and half century, which in this source is common across most of Africa and Asia until 1900.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_periods.png}\caption{Recorded births per million residents of the time, by hexagon and half century, Europe.}\label{fig:fig_periods}\end{figure}
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_centre.png}\caption{The centre of recorded births per half century, for all four fields and each field.}\label{fig:fig_centre}\end{figure}
+
+\subsection{Where the rate was highest}
+
+\begin{table}[htbp]\centering\footnotesize\caption{Highest recorded rates per million residents per half century: countries with at least a million residents and twenty births; hexagons with at least 100,000 residents and ten births.}\begin{tabular}{lp{6.2cm}p{6.2cm}}\toprule
+Born & Countries (rate) & Hexagons, named by their main town (rate)\\\midrule
+1500--1549 & Belgium (34), Netherlands (17), Italy (17) & Florence (61), Antwerp (53), Venice (46)\\
+1550--1599 & Belgium (29), Netherlands (23), Italy (19) & Amsterdam (71), Florence (53), Nuremberg (43)\\
+1600--1649 & Belgium (22), Netherlands (19), Germany (17) & Uppsala (90), Gdańsk (80), Nuremberg (70)\\
+1650--1699 & Sweden (27), Germany (20), Italy (19) & Florence (74), Nuremberg (70), Paris (62)\\
+1700--1749 & Sweden (51), Switzerland (37), Germany (30) & Stockholm (200), Linköping (81), Königsberg (Kaliningrad) (81)\\
+1750--1799 & Sweden (58), Germany (47), United Kingdom (40) & Stockholm (210), New York City (150), Boston (130)\\
+1800--1849 & Denmark (120), Sweden (110), Norway (87) & Stockholm (510), Boston (280), New York City (230)\\
+1850--1899 & Sweden (160), Switzerland (150), Norway (130) & Stockholm (640), Montevideo (330), Melbourne (310)\\
+1900--1949 & Switzerland (250), Sweden (200), Austria (150) & Stockholm (590), New York City (330), Chicago (320)\\
+\bottomrule\end{tabular}\end{table}
+
+In the 1500s the highest national rates were in the Low Countries and Italy; the highest hexagons were around Florence, Antwerp and Venice. From the 1650s Sweden leads almost every period, joined after 1800 by Denmark, Norway and Switzerland, and the hexagon around Stockholm has the highest rate in most periods after 1700. Outside Europe, the highest hexagons after 1750 are around Boston, New York, Montevideo and Melbourne.
+
+\begin{table}[htbp]\centering\footnotesize\caption{Recorded births per million residents, born 1850 to 1899, for the ten countries with the highest rates (at least a million residents and twenty births), on three slices of the record; post hoc, after the independent review.}\begin{tabular}{lrrrrr}\toprule
+Country & Born & All (rank) & 3+ editions (rank) & Non-European edition (rank) & In one seed edition only\\\midrule
+Sweden & 702 & 160 (1) & 42 (5) & 18 (7) & 61\%\\
+Switzerland & 414 & 150 (2) & 51 (3) & 27 (3) & 48\%\\
+Norway & 243 & 130 (3) & 100 (1) & 28 (1) & 7\%\\
+Austria & 611 & 130 (4) & 45 (4) & 27 (2) & 46\%\\
+Denmark & 210 & 110 (5) & 61 (2) & 23 (4) & 21\%\\
+Germany & 3332 & 79 (6) & 20 (15) & 13 (15) & 56\%\\
+Argentina & 150 & 65 (7) & 29 (10) & 13 (13) & 35\%\\
+Finland & 129 & 65 (8) & 37 (7) & 15 (9) & 2\%\\
+Czechia & 497 & 62 (9) & 33 (8) & 12 (16) & 28\%\\
+Australia & 121 & 59 (10) & 19 (20) & 13 (14) & 45\%\\
+\bottomrule\end{tabular}\end{table}
+
+The Swedish lead is largely a product of the source's inclusion rule, and this can be measured. Swedish is one of the seven seed editions: 61\% of Swedish-born people born 1850 to 1899 (and 49\% of those born 1700 to 1749) are in Swedish Wikipedia and no other edition. Norway and Denmark have no seed edition of their own, so their people enter the record only through the other editions. Counting only people in three or more editions, Sweden falls from rank 1 to rank 5 among countries, and Norway leads (100 per million residents); counting only people in a non-European-language edition, Sweden ranks 7. The same rule lifts Germany, whose edition is the largest single source of one-edition people. The Nordic and Swiss rates remain high on every slice, which suggests dense documentation in those countries as well as the seed effect, but the order among them depends on which slice is counted.
+
+World maps for the 1700s and the first half of the twentieth century show how little the record held outside Europe before 1800 and how unevenly it filled in later (Figure~\ref{fig:fig_world}). In 1900 to 1949 the eastern United States, the River Plate, south-east Brazil and Japan are shaded, while most of Africa and much of South and South-East Asia hold only a few hatched hexagons.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_world.png}\caption{World hexagons for births in 1700 to 1749 and 1900 to 1949.}\label{fig:fig_world}\end{figure}
+
+\subsection{Towns}
+
+\begin{table}[htbp]\centering\footnotesize\caption{European towns furthest above their expected births for their size, country and period, 1500 to 1949 pooled, all four fields (at least ten births; ranked by the lower bound).}\begin{tabular}{llrrr}\toprule
+Town & Country & Born & Expected & Ratio (95\% interval)\\\midrule
+Königsberg (Kaliningrad) & Russia & 188 & 31.8 & 5.9 (5.1 to 6.8)\\
+Oxford & UK & 57 & 8.7 & 6.6 (5.0 to 8.5)\\
+Vyborg (Viipuri) & Russia & 21 & 2.7 & 7.7 (4.8 to 12)\\
+Cambridge & UK & 42 & 7.2 & 5.8 (4.2 to 7.9)\\
+Tübingen & Germany & 41 & 8.0 & 5.1 (3.7 to 7.0)\\
+Göttingen & Germany & 75 & 17.7 & 4.2 (3.3 to 5.3)\\
+Kołobrzeg & Poland & 14 & 2.7 & 5.2 (2.9 to 8.8)\\
+Weimar & Germany & 55 & 15.0 & 3.7 (2.8 to 4.8)\\
+York & UK & 54 & 14.7 & 3.7 (2.8 to 4.8)\\
+Lund & Sweden & 42 & 12.3 & 3.4 (2.5 to 4.6)\\
+Lviv (Lwów) & Ukraine & 100 & 33.1 & 3.0 (2.5 to 3.7)\\
+Darmstadt & Germany & 91 & 30.2 & 3.0 (2.4 to 3.7)\\
+\bottomrule\end{tabular}\end{table}
+
+Pooling all periods, a town's expected births come from a model of its size with country by half-century effects, so each town is compared with towns of its size in the same present-day country and period. The towns furthest above expectation are then Königsberg (Kaliningrad), Oxford, Vyborg (Viipuri), Cambridge, Tübingen, Göttingen: university towns (Oxford, Cambridge, Tübingen, Göttingen, Lund), old capitals and court towns, and a few towns whose country today is not their country then. Königsberg, now Kaliningrad, is compared with today's Russia, where it stands out; Vyborg and Lviv are similar cases. Königsberg (Kaliningrad) recorded about 5.9 times its expected births. Without the country terms, which is what the plan described, the list was led by Lund, Tübingen, Uppsala, Göttingen, Solothurn, Annaberg; that version mainly says that Swedish, Swiss and German towns sit in countries with high recorded rates (section 5.2), so it is shown only as a comparison. Several of these towns are where scholars' and officials' children were born, which is the likeliest mechanism: places where the families of the recorded lived, not places that produced talent.
+
+\begin{table}[htbp]\centering\footnotesize\caption{The sixteen largest European cities of 1850: recorded births against expected for their size, country and period, 1500 to 1949; last column, the comparison model without country effects.}\begin{tabular}{lrrrrr}\toprule
+City & Population 1850 (k) & Born & Expected & Ratio (95\% interval) & Without country\\\midrule
+London & 2,236 & 1489 & 1721 & 0.86 (0.82 to 0.91) & 0.66\\
+Paris & 1,053 & 2037 & 1683 & 1.2 (1.2 to 1.3) & 1.8\\
+Istanbul & 785 & 141 & 136 & 1.0 (0.87 to 1.2) & 0.17\\
+St Petersburg & 554 & 436 & 360 & 1.2 (1.1 to 1.3) & 0.77\\
+Moscow & 440 & 553 & 439 & 1.3 (1.2 to 1.4) & 0.76\\
+Berlin & 437 & 1331 & 1455 & 0.91 (0.87 to 0.97) & 1.9\\
+Vienna & 431 & 1163 & 1168 & 1.0 (0.94 to 1.1) & 2.2\\
+Naples & 409 & 324 & 461 & 0.70 (0.63 to 0.78) & 0.69\\
+Liverpool & 376 & 106 & 141 & 0.75 (0.61 to 0.91) & 0.40\\
+Glasgow & 345 & 120 & 161 & 0.75 (0.62 to 0.89) & 0.40\\
+Manchester & 303 & 118 & 121 & 0.98 (0.81 to 1.2) & 0.51\\
+Madrid & 281 & 348 & 326 & 1.1 (0.96 to 1.2) & 1.0\\
+Dublin & 262 & 141 & 124 & 1.1 (0.96 to 1.3) & 0.79\\
+Lisbon & 250 & 234 & 176 & 1.3 (1.2 to 1.5) & 0.88\\
+Birmingham & 233 & 100 & 125 & 0.80 (0.65 to 0.97) & 0.43\\
+Amsterdam & 225 & 217 & 230 & 0.94 (0.82 to 1.1) & 0.77\\
+\bottomrule\end{tabular}\end{table}
+
+Among the largest cities, allowing for country changes the picture. London recorded about 0.86 times its expected number, Paris 1.2, Vienna 1.0 and Berlin 0.91; Istanbul 1.0 and Moscow 1.3. Below expectation: London, Berlin, Naples, Liverpool, Glasgow, Birmingham. Above: Paris, St Petersburg, Moscow, Lisbon, Barcelona. Without the country terms London looked like 0.66, Istanbul 0.17 and Moscow 0.76, and Paris, Vienna and Berlin looked far above their size; those figures said more about the countries and the source's languages than about the cities.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_towns.png}\caption{Towns far above their expected births, and the largest cities of 1850.}\label{fig:fig_towns}\end{figure}
+
+\begin{table}[htbp]\centering\footnotesize\caption{E2: capitals and university towns against other towns of similar size, same country and period.}\begin{tabular}{lrrr}\toprule
+Model & Rate ratio & 95\% interval & Verdict\\\midrule
+Capital or university town (E2) & 1.5 & 1.4 to 1.6 & supported\\
+Capital (separate term) & 1.4 & 1.2 to 1.6 & \\
+University town (separate term) & 1.4 & 1.3 to 1.5 & \\
+Without the 10 largest towns & 1.5 & 1.4 to 1.7 & \\
+Town radii halved & 1.6 & 1.4 to 1.7 & \\
+\bottomrule\end{tabular}\end{table}
+
+E2 is supported. In 10,788 town-periods (2,162 towns, 36,658 births), towns that were a capital or had a university at the middle of the half century recorded about 1.5 times the births of other towns of the same size in the same country and period (1.4 to 1.6). Before the town coordinates were corrected the figure was 1.6 (1.5 to 1.8). Capitals (1.4, 1.2 to 1.6) and university towns (1.4, 1.3 to 1.5) each count when entered together, and the result holds without the ten largest towns (1.5) and with half the town radii (1.6). 200 towns were a capital in at least one period, many of them seats of small German and Italian states; 340 were university towns. The capital coding misses some court capitals: Weimar and Zweibrücken are never coded as capitals, Kassel only in one period and Hanover not in the 1700s, because Wikidata lacks dated capital statements for those states. Those towns therefore sit in the comparison group, which biases E2 towards one. Universities drew scholars and their families, which is well documented for early modern Europe (de la Croix et al. 2024). Wikidata records foundations better than closures, so a university that closed still counts, which would also weaken the contrast.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_e2.png}\caption{E2 and its checks.}\label{fig:fig_e2}\end{figure}
+
+\subsection{Fields}
+
+Each field has its own map and timeline (Figure~\ref{fig:fig_fields}). Writers are the largest field. Scientists concentrate in the German lands, Scandinavia and Britain; composers in Italy, Central Europe and the Low Countries; inventors are few (1,529 in all) and concentrated in Britain, France, Germany and, after 1800, the United States. Specialisation, measured by the share of a place's records in a field against the overall share, puts Tübingen, Göttingen, Heidelberg and Jena at the top for science, Brescia, Naples, Salzburg and Bologna for composers, and Rio de Janeiro among composers outside Europe. At country level, writers are over-represented in Latin America and the Middle East, composers in the Caribbean, and inventors in the United States. These shares partly reflect how each language edition labels people: in some editions a person who wrote and composed is called a writer, in others a composer.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_fields.png}\caption{The four fields, births 1850 to 1899, on one rate scale, with each field's rate in Europe and elsewhere by half century.}\label{fig:fig_fields}\end{figure}
+
+\begin{table}[htbp]\centering\footnotesize\caption{E4: concentration of births per head across hexagons, with the larger field thinned to the smaller.}\begin{tabular}{lrrrrr}\toprule
+Born & Composers & Scientists & Gini, composers & Gini, scientists & Difference (95\% interval)\\\midrule
+1500--1549 & 218 & 157 & 0.966 & 0.955 & 0.0102 (0.0015 to 0.0209)\\
+1550--1599 & 356 & 241 & 0.953 & 0.946 & 0.0065 (-0.0073 to 0.0224)\\
+1600--1649 & 362 & 277 & 0.946 & 0.939 & 0.0076 (-0.0058 to 0.0187)\\
+1650--1699 & 506 & 277 & 0.955 & 0.950 & 0.0059 (-0.0130 to 0.0200)\\
+1700--1749 & 690 & 646 & 0.942 & 0.925 & 0.0172 (0.0036 to 0.0451)\\
+1750--1799 & 912 & 1025 & 0.932 & 0.926 & 0.0065 (-0.0002 to 0.0250)\\
+1800--1849 & 1727 & 2580 & 0.914 & 0.910 & 0.0029 (-0.0093 to 0.0268)\\
+1850--1899 & 3531 & 6132 & 0.869 & 0.866 & 0.0031 (-0.0155 to 0.0249)\\
+1900--1949 & 7435 & 14956 & 0.806 & 0.801 & 0.0040 (-0.0280 to 0.0432)\\
+\bottomrule\end{tabular}\end{table}
+
+E4 is not supported. After thinning, composers were more concentrated than scientists in all 9 periods, but the differences are small (at most 0.017 on a scale where both fields sit between 0.8 and 0.96), and the interval excludes zero in only 2 of 9. Both fields became much less concentrated after 1800 as the record spread across Europe and beyond. Nine positive differences out of nine is suggestive, but the periods are not independent and the plan's rule asked for every period.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_e4.png}\caption{E4: concentration of composers and scientists across hexagons, and the difference.}\label{fig:fig_e4}\end{figure}
+
+\subsection{Who is counted}
+
+\begin{table}[htbp]\centering\footnotesize\caption{E3: Europe's ratio to elsewhere for births 1850 to 1899 on slices of the record defined by Wikipedia language editions. Intervals resample territories.}\begin{tabular}{lrrr}\toprule
+Slice of the record & People & Europe / elsewhere & Relative to all\\\midrule
+All (edition one's cohort) & 18,286 & 11 (3.3 to 39) & 1.0 (1.0 to 1.0)\\
+In 3+ language editions (E3) & 7,696 & 11 (3.5 to 34) & 1.0 (0.76 to 1.3)\\
+In 5+ editions & 4,501 & 12 (3.5 to 40) & 1.0 (0.82 to 1.5)\\
+In 10+ editions & 1,942 & 13 (3.7 to 50) & 1.1 (0.87 to 1.9)\\
+In a non-European-language edition & 4,525 & 7.0 (2.4 to 19) & 0.63 (0.42 to 0.90)\\
+\bottomrule\end{tabular}\end{table}
+
+E3 is not supported, and the way it fails needs careful reading. If Europe's lead came from a long tail of minor figures documented in only one edition, it should shrink when only people in three or more editions are counted. It does not: the ratio is 11 times among 7,696 such people, the same as among everyone (1.0 relative, 0.76 to 1.3), and slightly higher at five or ten editions. But this holds only inside a record already chosen from seven Western European editions, and the editions themselves are mostly European languages: an article in English, French, German and Spanish counts as four. Language editions cover different people and places (Hecht and Gergle 2010). The more relevant measure of the record's bias is the non-European-language slice. Counting only people who appear in at least one edition in, for example, Arabic, Chinese, Hindi, Japanese, Persian or Turkish cuts the ratio to about 7.0 times (0.63 relative, 0.42 to 0.90). Across all periods the same slice gives a lower ratio in every half century, falling to about 2.4 for births in 1900 to 1949. Even this slice is drawn from the seven-edition record, so it understates how much a record built from other languages would change.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_e3.png}\caption{E3: Europe's ratio on slices of the record, born 1850 to 1899, and by period.}\label{fig:fig_e3}\end{figure}
+
+Women are 14\% of the recorded people in these four fields. Their share rises from 3\% of those born 1500 to 1549 to 16\% of those born 1900 to 1949, and it differs sharply by field: 24\% of writers, 7\% of composers, 6\% of scientists and 4\% of inventors. Among writers it rose from the 1700s; among scientists and composers only after 1800. These shares describe the record, which is known to under-cover women (Wagner et al. 2016), as well as the history.
+
+\subsection{Movement}
+
+Of 54,489 people with both a birth point and a death point, 71\% died more than 50 km from where they were born, and 24\% in another present-day country; the median distance is 222 km. Scientists moved furthest (median 294 km), writers and composers less (about 188 km). The commonest places of death are Paris, London, Berlin and Vienna in every field, with New York for inventors. A birthplace map is therefore not a map of where work was done: it shows where the families of the recorded lived, and the capitals that drew them in appear much larger on a map of deaths.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig_people.png}\caption{Women's share of recorded people by field and half century, and the share who died in another present-day country.}\label{fig:fig_people}\end{figure}
+
+\section{Discussion}
+
+Three findings stand up to the checks in this study. First, Europe's per-head lead in this record is very large and narrowed sharply after 1700, from about 64 times to about 5.0. Second, within Europe, capitals and university towns recorded more births than towns of their size in the same country, and a few university and court towns recorded several times their expected share. Third, the European lead is sensitive to whose languages are counted, but not to how widely a person is documented within the seven seed editions.
+
+None of this measures talent, and the study is built to resist that reading. The source is a record of who later writers chose to write about, in which languages, and how those articles were classified. A town such as Weimar or Uppsala recorded many births because the people who lived there, professors, officials and court musicians, had children who entered the same professions and the same records; this is a geography of families and institutions, and of historians' attention, more than of anything else. The movement figures make the same point from the other end: most of the recorded died far from their birthplace, mostly in a few capitals.
+
+The narrowing of Europe's lead after 1700 has several parts. The record outside Europe begins to fill only in the eighteenth century, first in the Americas and later in East Asia, and the population denominators outside Europe before 1800 are modelled from sparse evidence. The early ratios of about 150 times are therefore the least reliable numbers in the study; the direction of their error is unknown. The comparison E1 makes, between the 1700s and 1900 to 1949, sits on firmer ground, and its interval is wide enough to absorb a large error in either period without changing the verdict.
+
+These patterns sit comfortably with earlier work on similar sources. Schich et al. (2014) traced births and deaths of notable people and found deaths drawn into a few cultural centres, which is what the movement figures here show for four fields. Serafinelli and Tabellini (2022) found that creative people in European cities clustered in places and periods with more political and economic freedom and drew immigrants; this study does not test causes, but the high rates of small capitals and university towns are consistent with institutions that attracted educated families. What this study adds is the denominator of the time at a fine scale, a direct test of how the record's languages change the European lead, and a check of every cell.
+
+Several things would change these conclusions. A source built from a different set of languages, for example national biographical dictionaries from Asia, Africa and Latin America, would almost certainly raise the rates outside Europe and shrink the ratios further, as the non-European-language slice already does. Better population estimates for 1500 to 1800 outside Europe could move the early ratios by a large factor in either direction. A wider definition of the fields, adding poets, novelists, engineers and physicians, would add many people; whether it would change the geography is an open question that the data and code here make easy to answer.
+
+Compared with edition one, the most important correction is to the precision of the headline. A ratio of 11.120 with an interval of 10.741 to 11.513 invites a reader to treat the number as a measurement. Allowing for the clustering of people in countries widens the interval to 3.3 to 39, and the E3 slices show that the number depends on which languages are allowed to count. 'About 11 times, within a factor of three' is what the data support.
+
+\section{Limits}
+
+The source was built from seven Wikipedia editions (English, French, German, Italian, Spanish, Portuguese and Swedish) and Wikidata. It measures who is written about in those languages, which inflates Europe, the Spanish- and Portuguese-speaking Americas, Sweden, Germany and men; E3 and the seed-edition table measure parts of this. Borders are today's, which mixes historical states and colonial territories into present-day units; the direction is mixed. Europe is Natural Earth's continent, with all of Russia and without Turkey, so Istanbul is in the European town set but in 'elsewhere' for the country ratios. Birthplace is not where people worked; the movement section shows how far apart the two usually are. All populations before 1900 are modelled estimates, with large errors outside Europe before 1800 and in Buringh's imputed town values; the direction is unknown. Occupation labels are coded from text in many languages, and the four exact labels leave out neighbouring occupations; the direction is unknown. About a fifth of candidates have no birth point and are dropped, which probably falls hardest on places with thin Wikidata coverage.
+
+Town assignment by radius is approximate: suburbs and nearby villages within a town's radius count for the town, and two towns with overlapping radii split births by distance. The E2 result holds with half the radii. Buringh's coordinates contained errors (section 8); of 2,262 towns, 161 have no same-name place of 5,000 people today to check against and keep their coordinate. Town comparisons use present-day countries. Capitals and universities come from Wikidata, whose coverage of small historical states and of university closures is uneven. Hexagons are large; they show regional patterns, not local ones, and a hexagon's rate can be distorted where its population and its births fall on different sides of a coast. The random check found 5 clear errors in 150 records (3.3\%; 95\% interval 1.4\% to 7.6\%): four birth years that differ from Wikidata by three to thirteen years, none of which moves the person to another half century, and one person recorded as a composer whom Wikidata lists only as an architect; one entry could not be checked. An independent review's random check of 100 found 4 (4.0\%; 1.6\% to 9.8\%), one of them a birth sent to a mislocated town. Edition one's check found 0 of 150, but it checked transcription and matching only, not the source against Wikidata. These checks are AI-assisted readings, to be reviewed by the author before release.
+
+\section{Changes after the plan}
+
+These changes were made after results had been seen, and are listed as deviations. D1: births are snapped to the centre of the 0.25-degree population cell before their hexagon is found, so that births and residents share one cell-to-hexagon map; without this, coastal cities on a hexagon edge had their births in one hexagon and their residents in another. D2: 1,400 birth points that are the centre of a country, region or empire rather than a birthplace (a point with no town shared by ten or more people, or exactly the Wikidata point of a country or state) keep their country but get no hexagon or town; they had produced hexagon rates in the tens of thousands in empty parts of Russia and Canada. D3: hexagon top lists also need 100,000 residents and ten births. D1 and D2 were made after a first E4 result had been seen and changed it slightly (composers clearly more concentrated in two periods rather than one); E1, E2 and E3 do not use hexagons. D5: towns outside Europe, used for names and counts only, have a radius of 5 to 15 km by today's population instead of a flat 5 km; this moved 3,062 births between towns.
+
+After the independent review (post hoc): D4: every Buringh town was matched by name to GeoNames places in the same country. 49 coordinates that were garbled, written in degrees and minutes, or misplaced were repaired to the unambiguous same-name place, and 31 towns whose true position was not certain, or whose repaired point fell on another town, were dropped (qa/buringh\_coordinate\_review.csv); Buda and Pest, listed apart before 1900, were merged into Budapest. This moved E2 from 1.6 to 1.5. The town expectations now include country by half-century effects, as E2 does, with the planned version kept as a comparison. The seed-edition table in section 5.2 is new. Everything else follows the plan.
+
+
+\section*{Data, code and licences}
+Data and code: \url{https://doi.org/10.5281/zenodo.25134680} and \url{https://github.com/Tristan-Hotham/geography-of-genius}. The derived data files embed rows derived from the cross-verified database of notable people (Laouenan et al. 2022) and are shared under CC BY-NC-SA 4.0 with that attribution; population tables derived from HYDE 3.3 and Gapminder via Our World in Data are CC BY 4.0; Buringh's town populations and Wikidata are CC0; GeoNames is CC BY 4.0; Natural Earth is public domain. Based on free material from GAPMINDER.ORG, CC-BY LICENSE. Code is MIT. This text is CC BY 4.0, and the figures that show the database's rows are CC BY-NC-SA 4.0.
+
+
+\section*{Use of AI}
+I wrote the text, with drafting and editing assistance from ChatGPT (OpenAI) and Claude (Anthropic), which also helped prepare the analysis code. I reviewed and checked all text and results.
+
+
+\section*{References}
+\begin{RaggedRight}
+\noindent\hangindent=1.5em Buringh, E. (2021). The population of European cities from 700 to 2000. Research Data Journal for the Humanities and Social Sciences, 6(1), 1--18. \url{https://doi.org/10.1163/24523666-06010003}\par\smallskip
+\noindent\hangindent=1.5em Cameron, A. C., Gelbach, J. B. and Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered errors. Review of Economics and Statistics, 90(3), 414--427. \url{https://doi.org/10.1162/rest.90.3.414}\par\smallskip
+\noindent\hangindent=1.5em de la Croix, D., Docquier, F., Fabre, A. and Stelter, R. (2024). The academic market and the rise of universities in medieval and early modern Europe (1000--1800). Journal of the European Economic Association, 22(4), 1541--1589. \url{https://doi.org/10.1093/jeea/jvad061}\par\smallskip
+\noindent\hangindent=1.5em Efron, B. and Tibshirani, R. J. (1993). An Introduction to the Bootstrap. Chapman and Hall. \url{https://doi.org/10.1007/978-1-4899-4541-9}\par\smallskip
+\noindent\hangindent=1.5em Hecht, B. and Gergle, D. (2010). The tower of Babel meets web 2.0: user-generated content and its applications in a multilingual context. Proceedings of CHI 2010, 291--300. \url{https://doi.org/10.1145/1753326.1753370}\par\smallskip
+\noindent\hangindent=1.5em Hotham, T. (2026). The Geography of Genius (first edition). Zenodo. \url{https://doi.org/10.5281/zenodo.25134681}\par\smallskip
+\noindent\hangindent=1.5em Klein Goldewijk, K. (2024). History Database of the Global Environment 3.3 (HYDE 3.3). Utrecht University (Yoda). \url{https://doi.org/10.24416/UU01-94FNH0}\par\smallskip
+\noindent\hangindent=1.5em Klein Goldewijk, K., Beusen, A., Doelman, J. and Stehfest, E. (2017). Anthropogenic land use estimates for the Holocene: HYDE 3.2. Earth System Science Data, 9, 927--953. \url{https://doi.org/10.5194/essd-9-927-2017}\par\smallskip
+\noindent\hangindent=1.5em Laouenan, M., Bhargava, P., Eyméoud, J.-B., Gergaud, O., Plique, G. and Wasmer, E. (2022). A cross-verified database of notable people, 3500BC--2018AD. Scientific Data, 9, 290. \url{https://doi.org/10.1038/s41597-022-01369-4}\par\smallskip
+\noindent\hangindent=1.5em Reba, M., Reitsma, F. and Seto, K. C. (2016). Spatializing 6,000 years of global urbanization from 3700 BC to AD 2000. Scientific Data, 3, 160034. \url{https://doi.org/10.1038/sdata.2016.34}\par\smallskip
+\noindent\hangindent=1.5em Schich, M., Song, C., Ahn, Y.-Y., Mirsky, A., Martino, M., Barabási, A.-L. and Helbing, D. (2014). A network framework of cultural history. Science, 345, 558--562. \url{https://doi.org/10.1126/science.1240064}\par\smallskip
+\noindent\hangindent=1.5em Serafinelli, M. and Tabellini, G. (2022). Creativity over time and space. Journal of Economic Growth, 27, 1--43. \url{https://doi.org/10.1007/s10887-021-09199-6}\par\smallskip
+\noindent\hangindent=1.5em Wagner, C., Graells-Garrido, E., Garcia, D. and Menczer, F. (2016). Women through the glass ceiling: gender asymmetries in Wikipedia. EPJ Data Science, 5, 5. \url{https://doi.org/10.1140/epjds/s13688-016-0066-4}\par\smallskip
+\noindent\hangindent=1.5em Yu, A. Z., Ronen, S., Hu, K., Lu, T. and Hidalgo, C. A. (2016). Pantheon 1.0, a manually verified dataset of globally famous biographies. Scientific Data, 3, 150075. \url{https://doi.org/10.1038/sdata.2015.75}\par\smallskip
+\end{RaggedRight}
+\end{document}

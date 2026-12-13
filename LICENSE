@@ -1,4 +1,64 @@
-Dr Tristan Hotham, 2026.
-data/population.csv only is CC BY 4.0. Based on free material from GAPMINDER.ORG, CC-BY LICENSE, via Our World in Data, aggregated. https://creativecommons.org/licenses/by/4.0/
-All other individual files are CC BY-NC-SA 4.0. Laouenan et al. https://doi.org/10.21410/7E4/RDAG3O, filtered, geographically assigned and aggregated. Made with Natural Earth. https://creativecommons.org/licenses/by-nc-sa/4.0/
-Archives are containers. Retain the individual file licences. See SOURCES.md.
+MIT License (code)
+
+Copyright (c) 2026 Tristan Hotham
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT licence above covers the code only: code/, reddit/collage.py and the
+scripts in index.html.
+
+Licences, file by file
+----------------------
+Derived data that hold rows derived from the cross-verified database of notable
+people (data/people.csv.gz, data/country_counts.csv, data/hex_counts.csv,
+data/town_periods.csv, data/town_oe.csv, data/edition1_people.csv,
+data/edition1_counts.csv, data/edition1.json, data/audit.json,
+data/check.json, data/flow_ext.json, data/top_people.json, data/results.json,
+data/towns_geonames.csv (with GeoNames, CC BY 4.0), page_data.json, the
+tables in qa/), and every figure or image that shows them
+(blog/, release/blog/, release/paper/figures/, reddit/, header.png):
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/). Attribution:
+Laouenan, M., Bhargava, P., Eyméoud, J.-B., Gergaud, O., Plique, G. and Wasmer, E. (2022). A cross-verified database of notable people, 3500BC-2018AD. Scientific Data 9, 290. https://doi.org/10.1038/s41597-022-01369-4. Data: https://doi.org/10.21410/7E4/RDAG3O, version 2.2. Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Filtered, geographically assigned and aggregated.
+The archive's metadata states CC BY-SA 4.0 while the licence bundled with the
+data states CC BY-NC-SA 4.0; this study follows the stricter bundled licence.
+
+Population tables derived only from HYDE 3.3 and Gapminder (data/country_periods.csv,
+data/hex_pop.csv): CC BY 4.0. Based on free material from GAPMINDER.ORG, CC-BY
+LICENSE, via Our World in Data; HYDE 3.3, Klein Goldewijk et al., CC BY 4.0.
+
+Text (README.md, PLAN_2.md, the paper's text, the blog text, index.html text):
+CC BY 4.0, where it embeds no rows of the database.
+
+Upstream sources and licences:
+  Laouenan et al. (2022), cross-verified database v2.2: CC BY-NC-SA 4.0 (as above).
+  HYDE 3.3 population: Klein Goldewijk, K. (2024), History Database of the
+  Global Environment 3.3, Utrecht University, doi:10.24416/UU01-94FNH0 (see
+  also Klein Goldewijk et al. 2017, doi:10.5194/essd-9-927-2017), read from the
+  Zenodo mirror record 23208896: CC BY 4.0.
+  Our World in Data, population (historical): CC BY 4.0; Gapminder: CC BY.
+  Buringh, E. (2020), European urban population, 700 - 2000, DANS,
+  doi:10.17026/DANS-XZY-U62Q: CC0 1.0 (data/towns_buringh.csv; coordinates
+  checked and partly repaired, see qa/buringh_coordinate_review.csv).
+  Natural Earth country list (data/countries_ne10m.csv): public domain.
+  Wikidata (capitals, universities, country points, the random check): CC0 1.0.
+  GeoNames cities5000 (town names outside Europe): CC BY 4.0, geonames.org.
+  Natural Earth: public domain.
+  Base map on the page: OpenFreeMap, (c) OpenMapTiles, (c) OpenStreetMap
+  contributors (display only; no OpenStreetMap data are in any file here).

@@ -1,0 +1,26 @@
+{
+ "any_ci": [
+  0.018459160602074417,
+  0.08451346421655605
+ ],
+ "any_issue": 6,
+ "any_rate": 0.04,
+ "birth_year_errors": 4,
+ "ci": [
+  0.014320431898092548,
+  0.07565179617877894
+ ],
+ "edition1": {
+  "errors": 0,
+  "n": 150,
+  "seed": 73127
+ },
+ "errors": 5,
+ "field_errors": 1,
+ "n": 150,
+ "period_changed": 0,
+ "place_errors": 0,
+ "rate": 0.03333333333333333,
+ "seed": 20261212,
+ "unverifiable": 1
+}

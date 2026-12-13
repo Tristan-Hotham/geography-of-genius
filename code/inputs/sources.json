@@ -1,0 +1,70 @@
+{
+ "buringh/buringh.xlsx": {
+  "bytes": 2531160,
+  "kind": "dataverse",
+  "licence": "CC0 1.0 (Buringh 2020, DANS doi:10.17026/DANS-XZY-U62Q)",
+  "sha256": "7d7d1707c42ca72771ac1d603cb75abc658e851b819b073b82efb55cb72b17e7",
+  "url": "https://ssh.datastations.nl/api/access/datafile/20415?format=original"
+ },
+ "ed1/pop.csv": {
+  "bytes": 1594182,
+  "licence": "CC BY 4.0 (Gapminder, HYDE, UN via Our World in Data)",
+  "sha256": "6e72d4ffe8f0e940df60c90b13c8ad6eda85043b995b244e8b3e20b1e833b541",
+  "url": "https://ourworldindata.org/grapher/population.csv"
+ },
+ "ed1/world.json": {
+  "bytes": 838726,
+  "licence": "Public domain (Natural Earth)",
+  "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
+ },
+ "geonames/cities5000.zip": {
+  "bytes": 5736810,
+  "licence": "CC BY 4.0 (GeoNames)",
+  "sha256": "854ad13bca96bf31b6a8664609e0377a98c85e644b42c4d963771a07599e6bdb",
+  "url": "https://download.geonames.org/export/dump/cities5000.zip"
+ },
+ "hyde/hyde33_pop_025deg.npz": {
+  "bytes": 5811830,
+  "kind": "hyde",
+  "licence": "CC BY 4.0 (HYDE 3.3, Klein Goldewijk et al.; Zenodo mirror record 23208896)",
+  "sha256": "5ad5e3a65245789a4c02115869b8006623428e68e068d3ce77b6df8c3fc9bad2",
+  "url": "https://zenodo.org/api/records/23208896/files/population.nc/content"
+ },
+ "ne/ne_10m_admin_0_countries.zip": {
+  "bytes": 4930492,
+  "licence": "Public domain (Natural Earth)",
+  "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+  "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip"
+ },
+ "ne/ne_50m_land.zip": {
+  "bytes": 457183,
+  "licence": "Public domain (Natural Earth)",
+  "sha256": "0b8e670cf80dce9cbebe2a193bc44ba5602758c22e1fa603980553646d7ff162",
+  "url": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip"
+ },
+ "wikidata/capitals.csv": {
+  "bytes": 579301,
+  "kind": "sparql",
+  "licence": "CC0 (Wikidata)",
+  "query": "capitals.rq",
+  "sha256": "ebfc482a34d26f415ae1e29777df8c6565effff1edb9d5d7c06fb11482ae0269",
+  "url": "https://query.wikidata.org/sparql"
+ },
+ "wikidata/country_points.csv": {
+  "bytes": 141852,
+  "kind": "sparql",
+  "licence": "CC0 (Wikidata)",
+  "query": "country_points.rq",
+  "sha256": "479d7d57476262ea3862ec4dd9853f4b5ec022e408bd6e1ea872519a5fc18667",
+  "url": "https://query.wikidata.org/sparql"
+ },
+ "wikidata/universities.csv": {
+  "bytes": 420712,
+  "kind": "sparql",
+  "licence": "CC0 (Wikidata)",
+  "query": "universities.rq",
+  "sha256": "cdaefffba513f52018de4c18fc27a3b08a28152dd58ece8c54b396796d1c8691",
+  "url": "https://query.wikidata.org/sparql"
+ }
+}

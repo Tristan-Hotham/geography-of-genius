@@ -1,0 +1,8 @@
+# Universities (instances of university, or of a direct subclass of university) with a founding date (P571) before
+# 1950 and coordinates (P625).
+SELECT DISTINCT ?u ?coord ?inc ?lab WHERE {
+  { ?u wdt:P31 wd:Q3918 } UNION { ?u wdt:P31 ?c . ?c wdt:P279 wd:Q3918 }
+  ?u wdt:P571 ?inc ; wdt:P625 ?coord .
+  FILTER(YEAR(?inc) < 1950)
+  OPTIONAL { ?u rdfs:label ?lab . FILTER(LANG(?lab) = "en") }
+}

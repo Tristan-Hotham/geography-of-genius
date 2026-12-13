@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite this study."
-title: "The Geography of Genius"
+message: "If you use this study, please cite it as below."
+title: "The Geography of Genius (second edition): where recorded scientists, writers, composers and inventors were born, 1500 to 1949"
 authors:
   - family-names: Hotham
     given-names: Tristan
+    affiliation: Independent researcher
     orcid: "https://orcid.org/0000-0003-4931-9349"
-doi: "10.5281/zenodo.25134681"
+version: "2"
+doi: "10.5281/zenodo.25134680"
 url: "https://maps.tristanhotham.com/geography-of-genius/"
+repository-code: "https://github.com/Tristan-Hotham/geography-of-genius"
 license: CC-BY-NC-SA-4.0

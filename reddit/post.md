@@ -1,21 +1,36 @@
-# Three title options
+# Reddit post (r/dataisbeautiful)
 
-1. [OC] Where were 18,286 writers, scientists, composers and inventors born relative to the population of their time?
-2. [OC] Germany has 3,288 recorded births in these fields and Iceland has 14. Adjust for population and they swap places.
-3. [OC] Did composers and writers have different birthplace patterns? A look at 1850 to 1899
+## Title options
+1. [OC] Where the record's scientists, writers, composers and inventors were born, per head of the population of the time, 1500 to 1949
+2. [OC] Europe recorded about 64x the rest of the world's notable births per head in the 1700s, and about 5.0x by 1900 to 1949 (early populations are rough estimates)
+3. [OC] Allowing for size and country, towns like Königsberg (Kaliningrad), Oxford, Vyborg (Viipuri) recorded several times the notable births you would expect
 
-# Post
+## Image
+geography-of-genius.png (2400 x 3000) and geography-of-genius.gif.
 
-I mapped 18,286 birthplaces in a historical database. Europe has 11.120 times the recorded births per resident of the other included territories (95% interval 10.741 to 11.513). Better coverage of European lives could inflate that difference. Missing coordinates could shift it either way. The comparison describes whose biographies survive in this source.
+## Comment (source and tools)
+Data: the cross-verified database of notable people (Laouenan et al. 2022, Scientific Data; CC BY-NC-SA 4.0), built
+from seven Wikipedia editions (English, French, German, Italian, Spanish, Portuguese, Swedish) and Wikidata:
+81,319 scientists, writers, composers and inventors born 1500 to 1949 with a birthplace. Population of the time:
+HYDE 3.3 (Klein Goldewijk) and Gapminder via Our World in Data (CC BY 4.0; based on free material from GAPMINDER.ORG,
+CC-BY LICENSE); European towns: Buringh (2020, CC0); capitals and universities: Wikidata (CC0); maps: Natural Earth.
 
-The circles show counts. The bars use estimated mean populations over the whole period. A random check found 0 discrepancies in 150 records (95% interval 0.000% to 2.497%). That is a check of the extraction. The original biographies can still be wrong.
+Method: births per million residents of the time, per half century, in present-day countries, 100 km hexagons and European
+towns. Intervals resample whole countries. Edition one's two planned tests (H1, H2) reproduce exactly; the four new tests
+(E1 to E4) were pre-specified in a second written plan made after edition one's results were public.
 
-Map and sortable data https://maps.tristanhotham.com/geography-of-genius/
-Paper and code https://doi.org/10.5281/zenodo.25134681
+Results:
+- E1, Europe's lead narrows: about 64x for births in the 1700s (17 to 210; elsewhere's population before 1800 is a rough estimate) to 5.0x for 1900
+  to 1949 (2.0 to 14). Supported.
+- E2, capitals and university towns: about 1.5x towns of their size in the same country and half century
+  (1.4 to 1.6). Supported.
+- E3, counting only people in 3+ language editions does not shrink the gap. Not supported. But counting only people in a
+  non-European-language Wikipedia cuts the 1850 to 1899 gap from about 11x to 7.0x.
+- E4, composers more concentrated than scientists: clearly so in only 2 of 9 half centuries. Not supported.
 
-Sources and tools
-Laouenan et al. https://doi.org/10.1038/s41597-022-01369-4 and https://doi.org/10.21410/7E4/RDAG3O (adapted, CC BY-NC-SA 4.0)
-Based on free material from [GAPMINDER.ORG](https://www.gapminder.org/free-material/), CC-BY LICENSE via https://ourworldindata.org/grapher/population
-Made with Natural Earth. Python, DuckDB, Shapely, SciPy and Pillow.
+Caveats: this is who is written about, not talent. Counts are of recorded notable people. The source was built from seven Wikipedia editions (English, French, German, Italian, Spanish, Portuguese and Swedish) plus Wikidata, so it measures who is written about in those languages, which favours Europe, the Americas, Sweden and men. Borders are today's; Europe is Natural Earth's continent, with all of Russia and without Turkey; a birthplace is not where a life's work was done; populations before 1900 are modelled estimates, and outside Europe before 1800 rough ones. Random check of 150 people against Wikidata: 5 with a clear error (3.3%; 95% interval 1.4% to 7.6%); an independent review's random check of 100 found 4 (4.0%; 1.6% to 9.8%). Both are AI-assisted readings, to be reviewed by the author before release. Edition one's check: 0 of 150.
 
-Dr Tristan Hotham | Independent researcher | 2026
+Tools: Python (pandas, geopandas, statsmodels, matplotlib), MapLibre for the map.
+Interactive map: https://maps.tristanhotham.com/geography-of-genius/
+
+I wrote the text, with drafting and editing assistance from ChatGPT (OpenAI) and Claude (Anthropic), which also helped prepare the analysis code. I reviewed and checked all text and results.

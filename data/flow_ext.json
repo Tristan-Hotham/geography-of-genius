@@ -1,0 +1,18 @@
+{
+ "area_centroid_points": 1400,
+ "birth_point_no_country": 10,
+ "candidates": 100181,
+ "century_precision": 15,
+ "duplicate_id": 0,
+ "geonames_radius_births_changed": 3062,
+ "geonames_town_births_5km": 31407,
+ "in_buringh_town": 37887,
+ "in_geonames_town": 31731,
+ "missing_id": 0,
+ "no_birth_point": 18852,
+ "not_field": 1244813,
+ "outside_1500_1949": 16077,
+ "read": 1361086,
+ "retained": 81319,
+ "with_death_point": 55946
+}

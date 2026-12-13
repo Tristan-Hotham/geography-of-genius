@@ -1,0 +1,14 @@
+# Capitals (P36, any rank) of countries, sovereign states and historical countries, with the capital's coordinates,
+# the statement's start (P580) and end (P582) qualifiers and the state's inception (P571) and dissolution (P576).
+SELECT DISTINCT ?state ?cap ?capcoord ?start ?end ?inc ?dis ?slab ?clab WHERE {
+  VALUES ?k { wd:Q6256 wd:Q3624078 wd:Q3024240 }
+  ?state wdt:P31 ?k ; p:P36 ?st .
+  ?st ps:P36 ?cap .
+  ?cap wdt:P625 ?capcoord .
+  OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?st pq:P582 ?end }
+  OPTIONAL { ?state wdt:P571 ?inc }
+  OPTIONAL { ?state wdt:P576 ?dis }
+  OPTIONAL { ?state rdfs:label ?slab . FILTER(LANG(?slab) = "en") }
+  OPTIONAL { ?cap rdfs:label ?clab . FILTER(LANG(?clab) = "en") }
+}

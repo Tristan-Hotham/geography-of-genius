@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Geography of Genius</title>
+<meta name="description" content="{{META_DESC}}">
+<meta property="og:title" content="The Geography of Genius (second edition)">
+<meta property="og:description" content="{{META_DESC}}">
+<meta property="og:image" content="https://maps.tristanhotham.com/geography-of-genius/header.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{--bg:#E6F2F1;--card:#F6FBFA;--fg:#1D2B2A;--muted:#4C6361;--rule:#A7C6C2;--accent:#8C2D22;--link:#7A2A12;
+  --sci:#1f6fc4;--wri:#d9541e;--com:#8a3fa8;--inv:#2e8b57;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'Source Serif 4',Georgia,serif;--display:'Fraunces',Georgia,serif;
+  --shadow:0 2px 10px rgba(60,40,10,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1712;--card:#2A231B;--fg:#EFE5D0;--muted:#B9A98C;--rule:#5A4C39;--accent:#F08A5D;--link:#F0A27F;--sci:#5b9be6;--wri:#f08a5d;--com:#b98ad0;--inv:#5fbf86;--shadow:0 2px 10px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#1C1712;--card:#2A231B;--fg:#EFE5D0;--muted:#B9A98C;--rule:#5A4C39;--accent:#F08A5D;--link:#F0A27F;--sci:#5b9be6;--wri:#f08a5d;--com:#b98ad0;--inv:#5fbf86;--shadow:0 2px 10px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:17px/1.6 var(--serif);-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:var(--link)}
+header.top,.sec{max-width:1080px;margin:0 auto;padding:10px 16px}
+header.top{padding-top:28px}
+.kicker{font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:900 clamp(38px,7vw,72px)/1 var(--display);margin:.15em 0 .1em;letter-spacing:-.01em}
+h2{font:800 clamp(24px,3.4vw,32px)/1.15 var(--display);margin:1.4em 0 .3em}
+h3{font:700 19px/1.25 var(--display);margin:1.1em 0 .2em}
+.sub{font:italic 400 clamp(18px,2.6vw,24px)/1.35 var(--serif);margin:0 0 .5em}
+.byline{font:400 13px/1.5 var(--mono);color:var(--muted)}
+.dek{max-width:760px;font-size:18px}
+.note{border-left:3px solid var(--accent);padding:6px 12px;background:var(--card);font-size:15px;max-width:760px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 4px}
+.stats div{min-width:130px;max-width:210px}
+.stats b{display:block;font:800 30px/1 var(--display)}
+.stats span{font:12px/1.3 var(--mono);color:var(--muted)}
+.mapwrap{position:relative;height:min(84vh,900px);min-height:560px;margin:12px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#EDEBE6}
+#map{position:absolute;inset:0}
+.panel{position:absolute;background:var(--card);color:var(--fg);border:1px solid var(--rule);box-shadow:var(--shadow);font:13px/1.4 var(--serif);z-index:3}
+.panel h4{margin:8px 0 5px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#ctrl{top:10px;left:10px;width:270px;max-height:calc(100% - 110px);overflow:auto;padding:6px 12px}
+details>summary{cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);list-style:none;padding:6px 0}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ "}
+details[open]>summary::before{content:"▾ "}
+.seg{display:flex;border:1px solid var(--rule);margin:2px 0 6px;flex-wrap:wrap}
+.seg button{flex:1 1 30%;font:500 11px/1 var(--mono);padding:8px 3px;border:0;background:transparent;color:var(--fg);cursor:pointer;min-width:0}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.row{display:flex;gap:6px;align-items:center;margin:3px 0}
+.row label{display:flex;gap:7px;align-items:center;cursor:pointer}
+input[type=search]{width:100%;font:14px var(--serif);padding:7px 8px;border:1px solid var(--rule);background:var(--bg);color:var(--fg)}
+.btn{font:500 12px/1 var(--mono);border:1px solid var(--fg);background:var(--fg);color:var(--bg);padding:7px 9px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg)}
+#search{position:relative}
+.sug{margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--rule);max-height:220px;overflow:auto;display:none}
+.sug li{padding:6px 8px;cursor:pointer;border-bottom:1px solid var(--rule)}
+.sug li:hover,.sug li:focus{background:var(--bg)}
+.sug small{color:var(--muted);font-family:var(--mono);font-size:11px}
+#timebar{left:50%;transform:translateX(-50%);bottom:28px;width:min(560px,calc(100% - 620px));padding:8px 12px;display:flex;gap:10px;align-items:center}
+#timebar input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+#yr{font:700 18px/1 var(--display);min-width:6.4em;text-align:right}
+#yr small{display:block;font:400 10px/1.3 var(--mono);color:var(--muted)}
+#play{width:36px;height:32px;padding:0;font-size:14px}
+#legend{right:10px;bottom:28px;padding:4px 10px 6px;width:250px}
+#legend .lg{display:grid;grid-template-columns:1fr;gap:2px;font-size:12px}
+#legend .lg span{display:flex;align-items:center;gap:7px}
+#legend .sw{width:16px;height:12px;flex:none;border:1px solid rgba(0,0,0,.08)}
+#card{right:10px;top:10px;width:340px;max-height:calc(100% - 230px);overflow:auto;padding:12px 14px;display:none}
+#card h3{margin:0 24px 2px 0;font:800 21px/1.15 var(--display)}
+#card .meta{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 6px}
+#card .x{position:absolute;right:6px;top:4px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--fg)}
+#card .big{font:800 24px/1 var(--display)}
+#card ol{margin:4px 0 0;padding-left:18px;font-size:13px}
+#card .acts{display:flex;gap:6px;margin-top:8px}
+#fs{top:10px;right:10px;z-index:4;width:36px;height:36px;padding:0;font-size:17px;position:absolute}
+#card.on~#fs{right:358px}
+#tray{left:10px;bottom:96px;width:270px;padding:8px 10px;display:none}
+#tray .slots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#tray .slot{font-size:12px;min-height:40px}
+.spark{display:block;width:100%;height:auto}
+.maplibregl-ctrl-attrib{font-size:10px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px 28px}
+.chart{background:var(--card);border:1px solid var(--rule);padding:10px 12px}
+.chart h3{margin-top:2px}
+.chart p{font-size:14px;margin:.2em 0 .4em}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font:11px var(--mono);fill:var(--muted)}
+.chart .lab{font:12px var(--serif);fill:var(--fg)}
+.verdict{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:3px 6px;border:1px solid var(--fg);display:inline-block}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--rule);padding:4px 7px;font:12px var(--mono);box-shadow:var(--shadow);display:none;z-index:50}
+.toplist{columns:2 280px;padding-left:18px;font-size:15px}
+.toplist span{color:var(--muted);font-size:13px}
+.tablewrap{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+th[aria-sort="ascending"]::after{content:" ▲"}
+th[aria-sort="descending"]::after{content:" ▼"}
+td.n{text-align:right;font-family:var(--mono);font-size:13px}
+footer{max-width:1080px;margin:30px auto 0;padding:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (max-width:700px){
+  body{font-size:16px}
+  .mapwrap{height:80vh;min-height:520px}
+  #ctrl{width:calc(100% - 66px);max-height:calc(70% - 20px);padding:2px 10px}
+  #ctrl:not([open]){width:auto}
+  #timebar{width:calc(100% - 20px);left:10px;transform:none;bottom:10px;padding:6px 8px}
+  #legend{bottom:62px;right:10px;width:auto;max-width:calc(100% - 20px)}
+  #legend:not([open]) .lg{display:none}
+  #card{left:10px;right:10px;width:auto;top:auto;bottom:62px;height:30%;max-height:30%;overflow:hidden;padding:8px 10px}
+  #card h3{font-size:17px}
+  #card .big{font-size:18px}
+  #card .hide-s{display:none}
+  #card ol{font-size:12px;padding:0;margin:2px 0 0;list-style:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #card ol li{display:inline}
+  #card ol li:not(:last-child)::after{content:" · "}
+  #card .spark{max-height:44px}
+  .maplibregl-ctrl-bottom-right{display:none}
+  #card.on~#fs{right:10px}
+  #card.on~#legend{display:none}
+  #tray{bottom:62px;width:calc(100% - 20px)}
+  #card.on~#tray{display:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">Data study · second edition · {{YEAR}}</div>
+  <h1>The Geography of Genius</h1>
+  <p class="sub">Where recorded scientists, writers, composers and inventors were born, 1500 to 1949, against the population of the time</p>
+  <p class="byline">{{BYLINE}} · {{AFFIL}} · <a href="{{DOI_URL}}">paper, data and code</a></p>
+  <p class="dek">For people born 1500 to 1549, Europe recorded about {{F_rr15}} times as many notable births per head as the rest of the world; for people born in the 1700s about {{F_rr17}} times; for people born 1900 to 1949 about {{F_rr19}} times ({{EARLY}}, so the early multiples are the least certain numbers here). Inside Europe, capitals and university towns recorded about {{F_e2}} times the births of towns of their size in the same country and half century; allowing for country, towns such as {{F_over_names}} recorded several times what their size predicts.</p>
+  <p class="note"><b>Read this as a map of who is written about.</b> {{GENIUS}} {{F_people}} people from a database built from seven Wikipedia editions (English, French, German, Italian, Spanish, Portuguese and Swedish) and Wikidata, counted against estimates of the population of their time. Europe's lead is partly how the record was made: for people born 1850 to 1899, counting only people found in a non-European-language Wikipedia shrinks it from about {{F_h1_s}} to about {{F_e3_ne}} times; counting only people in three or more language editions does not shrink it (E3, not supported). {{ERRLINE}}</p>
+  <div class="stats">
+    <div><b>{{F_rr17}}×</b><span>Europe against elsewhere, births in the 1700s ({{F_rr17_ci}}; {{EARLY}})</span></div>
+    <div><b>{{F_rr19}}×</b><span>the same, births 1900 to 1949 ({{F_rr19_ci}})</span></div>
+    <div><b>{{F_e2}}×</b><span>capitals and university towns against towns of their size ({{F_e2_ci}})</span></div>
+    <div><b>{{F_e3_ne}}×</b><span>gap for births 1850 to 1899 counting only people in a non-European-language Wikipedia (about {{F_h1_s}}× counting everyone)</span></div>
+  </div>
+</header>
+
+<div class="mapwrap" id="mapwrap">
+  <div id="map" role="region" aria-label="Map of recorded births by hexagon and town"></div>
+  <details class="panel" id="ctrl" open>
+    <summary>Layers and search</summary>
+    <h4>Field</h4>
+    <div class="seg" id="fieldseg">
+      <button data-f="a" aria-pressed="true">All</button><button data-f="s">Science</button><button data-f="w">Writers</button><button data-f="c">Composers</button><button data-f="i">Inventors</button>
+    </div>
+    <h4>Shade hexagons by</h4>
+    <div class="seg" id="metseg"><button data-m="rate" aria-pressed="true">Births per head</button><button data-m="count">Count</button></div>
+    <h4>Layers</h4>
+    <div class="row"><label><input type="checkbox" data-l="hex" checked> Hexagons (100 km)</label></div>
+    <div class="row"><label><input type="checkbox" data-l="towns" checked> Towns</label></div>
+    <div class="row"><label><input type="checkbox" data-l="centre" checked> Centre of recorded births</label></div>
+    <h4>Find a town or person</h4>
+    <div id="search"><input type="search" id="q" placeholder="e.g. Weimar, Lund, Curie" autocomplete="off" aria-label="Search towns and people"><ul class="sug" id="sug"></ul></div>
+  </details>
+  <div class="panel" id="card" aria-live="polite"></div>
+  <button class="btn" id="fs" title="Full screen" aria-label="Full screen">⤢</button>
+  <details class="panel" id="legend" open>
+    <summary>Legend</summary>
+    <div class="lg" id="lg"></div>
+  </details>
+  <div class="panel" id="tray"><h4>Compare</h4><div class="slots"><div class="slot" id="slot0"></div><div class="slot" id="slot1"></div></div></div>
+  <div class="panel" id="timebar">
+    <button class="btn" id="play" aria-label="Play through the periods">▶</button>
+    <input type="range" id="slider" min="0" max="8" step="1" value="7" aria-label="Half century of birth">
+    <div id="yr"></div>
+  </div>
+</div>
+
+<section class="sec">
+  <h2>What the record shows</h2>
+  <div class="charts">
+    <div class="chart"><h3>Europe's lead narrowed after 1700 (E1)</h3><p>Europe's recorded births per head as a multiple of elsewhere's. Band: 95% interval, countries resampled. From about {{F_rr17}} (1700s) to {{F_rr19}} (1900 to 1949): the ratio of ratios is {{F_e1}} ({{F_e1_ci}}).</p><span class="verdict">{{F_e1_v}}</span><svg id="ch_e1" viewBox="0 0 460 260"></svg></div>
+    <div class="chart"><h3>Edition one's planned tests</h3><p>H1 (Europe against elsewhere, born 1850 to 1899), edition one's planned test, reproduced exactly: {{F_h1}} ({{F_h1_ci}}), {{F_h1_v}}. Allowing for clustering by country, the interval is {{F_h1_cl_ci}}. H2 (composers against writers): {{F_h2}} ({{F_h2_ci}}), {{F_h2_v}} under edition one's rule; in plain terms no difference.</p><svg id="ch_ed1" viewBox="0 0 460 170"></svg></div>
+    <div class="chart"><h3>Capitals and university towns (E2)</h3><p>Rate ratio against other towns of similar size in the same country and half century; {{F_e2_cells}} European town-periods; intervals clustered by country.</p><span class="verdict">{{F_e2_v}}</span><svg id="ch_e2" viewBox="0 0 460 210"></svg></div>
+    <div class="chart"><h3>Does documentation inflate the gap? (E3)</h3><p>Europe against elsewhere, born 1850 to 1899, on different slices of the record. Requiring 3+ language editions changes nothing ({{F_e3}}, {{F_e3_ci}}), but only within a record already chosen from seven Western European editions; counting only people in a non-European-language edition cuts the gap by about a third. In Sweden, {{F_swe_sv}} of people born 1850 to 1899 are only in Swedish Wikipedia, one of the seven; with 3+ editions Sweden falls from rank {{F_swe_rank}} to {{F_swe_rank3}} among countries.</p><span class="verdict">{{F_e3_v}}</span><svg id="ch_e3" viewBox="0 0 460 210"></svg></div>
+    <div class="chart"><h3>Are composers more concentrated? (E4)</h3><p>Concentration across hexagons per head (Gini), with the larger field thinned to the smaller one's number. Composers higher in {{F_e4_pos}} of {{F_e4_m}} periods but clearly so in only {{F_e4_k}}. Changes D1 and D2, made after a first E4 result was seen, moved this from 1 clear period to 2.</p><span class="verdict">{{F_e4_v}}</span><svg id="ch_e4" viewBox="0 0 460 230"></svg></div>
+    <div class="chart"><h3>Women in the record</h3><p>Women's share of recorded people by field: {{F_wom_all}} overall, rising from {{F_wom_1500}} of those born 1500 to 1549 to {{F_wom_1900}} of those born 1900 to 1949.</p><svg id="ch_w" viewBox="0 0 460 230"></svg></div>
+  </div>
+
+  <h2>Towns that punched above their weight</h2>
+  <p>European towns of 5,000 people or more (Buringh's estimates; {{F_coord_fixed}} town coordinates repaired and {{F_coord_dropped}} towns dropped after a check), all four fields, 1500 to 1949 pooled, against what a model of town size, country and half century expects. Births are placed in a town when their point lies within a radius set by the town's size. Allowing for country matters: without it, the list is led by Swedish, Swiss and German towns ({{F_over0_names}}), which mostly reflects the high recorded rates of those countries.</p>
+  <ol class="toplist">{{OVER}}</ol>
+  <h3>The biggest cities of 1850, allowing for country</h3>
+  <ol class="toplist">{{BIGROWS}}</ol>
+  <p>Without the country terms London looked like {{F_london_oe0}} of its expected number and Istanbul {{F_istanbul_oe0}}; within their own countries they are about {{F_london_oe}} and {{F_istanbul_oe}}. Present-day countries are used, so a town such as Königsberg (now Kaliningrad, Russia) is compared with today's Russia.</p>
+
+  <h2>Explore the places</h2>
+  <div class="seg" id="tabseg" style="max-width:360px"><button data-t="towns" aria-pressed="true">European towns</button><button data-t="countries">Countries</button></div>
+  <div class="tablewrap"><table id="tbl"></table></div>
+
+  <h2>How this was made</h2>
+  <p>People: the cross-verified database of notable people (Laouenan and others, 2022), with the same four occupation groups as edition one; {{F_people}} people born 1500 to 1949 with a birth point and a country. Populations of the time: HYDE 3.3 gridded estimates for hexagons, Our World in Data's historical series (HYDE before 1800, Gapminder after) for countries, and Buringh's European urban populations for towns. All populations before 1900 are modelled estimates. Hexagons are 100 km in radius on an equal-area projection; ones with 1 to 4 births are hatched rather than rated. Intervals resample whole countries, which makes them much wider than edition one's.</p>
+  <p>The two tests of edition one were kept and recomputed exactly. The four extension tests (E1 to E4) were pre-specified in a second written plan after the first edition's results were known, before any extension result was computed. Changes made after the first run are listed in the paper: births are snapped to the population grid before hexagons are assigned; points that are the centre of a country or region rather than a birthplace ({{F_areapts}} people) get no hexagon or town; and hexagon top lists need 100,000 residents and 10 births. D1 and D2 changed E4 from one clearly positive period to two.</p>
+  <p>Europe here is Natural Earth's continent: all of Russia is in, Turkey is out (so Istanbul is in the European town list but in "elsewhere" for the country ratios). The source was seeded from seven Wikipedia editions; of the {{F_single_total}} people in only one edition, all but {{F_single_other}} are in one of the seven. Capitals come from Wikidata and miss some court capitals (for example Weimar and Zweibrücken), which if anything understates E2. Further changes after the review: {{F_coord_fixed}} town coordinates repaired, {{F_coord_dropped}} towns dropped, Buda and Pest merged, and the town expectations now allow for country. Population sources: HYDE 3.3 (Klein Goldewijk); based on free material from GAPMINDER.ORG, CC-BY LICENSE, via Our World in Data.</p>
+  <p><b>Limits.</b> {{THREATS}} Occupation labels come from text in many languages and are not always right. Births after 1949 are left out because careers are unfinished. {{ERRLINE}}</p>
+</section>
+<footer>
+  <p>{{BYLINE}}, {{AFFIL}}, {{YEAR}}. Second edition. Paper, data and code: <a href="{{DOI_URL}}">{{DOI_URL}}</a> · code: <a href="{{REPO_URL}}">{{REPO_URL}}</a></p>
+  <p>Sources and licences: Laouenan, M., Bhargava, P., Eyméoud, J.-B., Gergaud, O., Plique, G. and Wasmer, E. (2022), cross-verified database of notable people, adapted (CC BY-NC-SA 4.0; the place data on this page derive from it and are shared under the same licence, non-commercially). HYDE 3.3 (Klein Goldewijk and others; CC BY 4.0), Gapminder population via Our World in Data (CC BY 4.0). Buringh (2020), European urban population 700 to 2000 (CC0). Wikidata (CC0) for capitals and universities. GeoNames (CC BY 4.0) for town names outside Europe. Natural Earth (public domain). Based on free material from GAPMINDER.ORG, CC-BY LICENSE. Base map © OpenMapTiles © OpenStreetMap contributors, via OpenFreeMap. Text CC BY 4.0; code MIT.</p>
+  <p><em>{{AI}}</em></p>
+</footer>
+<div class="tip" id="tip"></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+"use strict";
+const RAMP=["#F7EBC3","#F0CF86","#E6AA57","#D57D36","#B9502A","#8C2D22","#561616"],BR=[1,3,10,30,100,300];
+const CLAB=["under 1","1 to 3","3 to 10","10 to 30","30 to 100","100 to 300","300 or more"];
+const CBR=[5,20,50,100,250,500],CCLAB=["5 to 19","20 to 49","50 to 99","100 to 249","250 to 499","500 or more"];
+const FL={a:"All four fields",s:"Scientists",w:"Writers",c:"Composers",i:"Inventors"};
+const FK={science:"s",writer:"w",composer:"c",inventor:"i"};
+const FC={s:"#1f6fc4",w:"#d9541e",c:"#8a3fa8",i:"#2e8b57"};
+let D=null,map=null,P=7,F="a",M="rate",cur=null,cmp=[null,null],timer=null;
+const $=id=>document.getElementById(id);
+const fmt=x=>x>=100?Math.round(x).toLocaleString("en-GB"):x>=10?x.toFixed(0):x>=1?x.toFixed(1):x.toFixed(2);
+const plab=k=>(1500+50*k)+" to "+(1549+50*k);
+function cls(r){for(let i=0;i<BR.length;i++)if(r<BR[i])return i;return BR.length}
+function ccls(c){let k=0;for(let i=0;i<CBR.length;i++)if(c>=CBR[i])k=i+1;return k}
+function hexFC(){
+  return {type:"FeatureCollection",features:D.hexes.map(h=>{const c=h[F][P],py=h.py[P];let v=-2;
+    if(c>0&&(c<5||py<=0))v=-1;else if(c>=5)v=M==="rate"?cls(1e6*c/py):ccls(c);
+    return {type:"Feature",properties:{id:h.id,v:v,col:v>=0?RAMP[Math.min(6,v)]:"#000"},geometry:{type:"Polygon",coordinates:[h.g.concat([h.g[0]])]}}})}
+}
+function rateOf(o,k){const c=o[F][k];const py=o.py?o.py[k]:null;return py>0?1e6*c/py:null}
+function townRate(t,k){const c=t[F][k];return (t.mp&&t.mp[k]>0&&c>=5)?1e5*c/t.mp[k]:null}
+function townFC(){
+  return {type:"FeatureCollection",features:D.towns.filter(t=>t[F][P]>0).map(t=>{const c=t[F][P],r=townRate(t,P);
+    return {type:"Feature",properties:{id:t.id,c:c,col:r===null?"#FFFFFF":RAMP[Math.min(6,cls(r*10))],rated:r===null?0:1},geometry:{type:"Point",coordinates:[t.x,t.y]}}})}
+}
+function centreFC(){const k=F==="a"?"all":{s:"science",w:"writer",c:"composer",i:"inventor"}[F];const c=D.centres[k];
+  return {type:"FeatureCollection",features:[{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:c}},
+    {type:"Feature",properties:{now:1},geometry:{type:"Point",coordinates:c[P]}}]}}
+function legend(){
+  let h="<b style='font:600 12px var(--serif)'>"+FL[F]+", born "+plab(P)+"</b>";
+  const labs=M==="rate"?["","1","3","10","30","100","300"]:["","5","20","50","100","250","500"];
+  h+="<span style='font:11px/1.3 var(--mono);color:var(--muted);display:block'>"+(M==="rate"?"Births per million residents of the time, per half century":"Recorded births in the hexagon")+"</span>";
+  h+="<div style='display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin:2px 0 0'>"+RAMP.map((c,i)=>"<i style='height:11px;background:"+(M==="count"&&i===0?"transparent":c)+"'></i>").join("")+"</div>";
+  h+="<div style='display:grid;grid-template-columns:repeat(7,1fr);font:10px var(--mono);color:var(--muted);margin-bottom:3px'>"+labs.map(l=>"<span style='margin-left:-4px'>"+l+"</span>").join("")+"</div>";
+  h+="<span><svg width='16' height='12'><rect width='16' height='12' fill='none' stroke='#A79C86'/><path d='M0 12L12 0M4 12L16 0M-4 8L4 0' stroke='#A79C86'/></svg>1 to 4 births: too few to rate</span>";
+  h+="<span><svg width='16' height='12'><circle cx='8' cy='6' r='5' fill='#B9502A' stroke='#2B2119'/></svg>Town on the same scale (Europe, 5,000+ residents)</span>";
+  h+="<span><svg width='16' height='12'><circle cx='8' cy='6' r='4' fill='#fff' stroke='#2B2119'/></svg>Town, count only; size = births</span>";
+  h+="<span><svg width='16' height='12'><path d='M1 10L8 4L15 6' stroke='#2B2119' stroke-width='2' stroke-dasharray='3 2' fill='none'/></svg>Centre of recorded births</span>";
+  $("lg").innerHTML=h;
+}
+function refresh(){
+  if(!map||!map.getSource("hex"))return;
+  map.getSource("hex").setData(hexFC());map.getSource("towns").setData(townFC());map.getSource("centre").setData(centreFC());
+  $("yr").innerHTML="Born "+(1500+50*P)+"<small>to "+(1549+50*P)+"</small>";legend();
+  if(cur)openCard(cur[0],cur[1],false);drawTray();fillTable();
+}
+function bars(o,kind,w,h){ // timeline: counts per period as bars, rate as dots
+  const vals=o[F],mx=Math.max(1,...vals);let s="<svg class='spark' viewBox='0 0 "+w+" "+(h+16)+"' role='img' aria-label='Recorded births by half century'>";
+  const bw=w/9;vals.forEach((v,k)=>{const bh=v/mx*h;s+="<rect x='"+(k*bw+2)+"' y='"+(h-bh)+"' width='"+(bw-4)+"' height='"+bh+"' fill='"+(k===P?"#8C2D22":"#9FC3BE")+"'><title>"+plab(k)+": "+v+" born</title></rect>";
+    if(k%2===0)s+="<text x='"+(k*bw+bw/2)+"' y='"+(h+12)+"' text-anchor='middle' style='font:9px var(--mono);fill:var(--muted)'>"+(1500+50*k)+"</text>"});
+  return s+"</svg>"}
+function fieldsLine(o){const t=o.s.reduce((a,b)=>a+b,0)+o.w.reduce((a,b)=>a+b,0)+o.c.reduce((a,b)=>a+b,0)+o.i.reduce((a,b)=>a+b,0);
+  if(!t)return"";let s="<div style='display:flex;height:9px;margin:4px 0 2px'>";["s","w","c","i"].forEach(f=>{const v=o[f].reduce((a,b)=>a+b,0);if(v)s+="<i title='"+FL[f]+": "+v+"' style='flex:"+v+";background:"+FC[f]+";margin-right:2px'></i>"});
+  s+="</div><div style='font:11px var(--mono);color:var(--muted)'>"+["s","w","c","i"].map(f=>FL[f]+" "+o[f].reduce((a,b)=>a+b,0)).join(" · ")+"</div>";return s}
+function findPlace(kind,id){return kind==="t"?D.towns.find(t=>t.id===id):kind==="h"?D.hexes.find(h=>h.id===id):D.countries.find(c=>c.id===id)}
+function openCard(kind,id,fly){
+  const o=findPlace(kind,id);if(!o)return;cur=[kind,id];
+  const c=o[F][P];let line="";
+  if(kind==="t"){const r=townRate(o,P);line=c+" born "+plab(P)+(r!==null?" · "+fmt(r)+" per 100,000 residents":(o.mp?"":" · no population of the time (count only)"));}
+  else{const r=rateOf(o,P);line=c+" born "+plab(P)+(c>=5&&r!==null?" · "+fmt(r)+" per million residents":(c>0?" · too few to rate":""));}
+  const ppl=(D.people[kind][id]||[]).map(p=>"<li>"+p[0]+" <span style='color:var(--muted);font:11px var(--mono)'>"+p[1]+", "+{science:"science",writer:"writer",composer:"composer",inventor:"inventor"}[p[2]]+"</span></li>").join("");
+  const tot=o.a.reduce((a,b)=>a+b,0);
+  let oe="";if(kind==="t"&&o.oe)oe="<div class='hide-s' style='font-size:12.5px'>1500 to 1949: "+tot+" born against "+(+o.oe[3].toPrecision(2))+" expected for its size, country and period (about "+(+o.oe[0].toPrecision(2))+" times; "+(+o.oe[1].toPrecision(2))+" to "+(+o.oe[2].toPrecision(2))+")</div>";
+  const kindLab=kind==="t"?"Town · "+o.k:kind==="h"?"Hexagon around "+(o.n||"open country")+" · "+(o.c||""):"Country (today's borders)";
+  $("card").innerHTML="<button class='x' aria-label='Close' onclick='closeCard()'>×</button><h3>"+(kind==="h"?(o.n?"Around "+o.n:"Hexagon "+o.id):o.n)+"</h3><div class='meta'>"+kindLab+" · "+FL[F]+"</div>"+
+    "<div><span class='big'>"+c+"</span> "+line.replace(/^\d+ /,"")+"</div>"+bars(o,kind,300,46)+"<div class='hide-s'><div style='font:500 11px var(--mono);color:var(--muted);margin-top:4px'>FIELDS, 1500 TO 1949</div>"+fieldsLine(o)+"</div>"+oe+
+    (ppl?"<div style='font:500 11px var(--mono);color:var(--muted);margin-top:6px'>BEST-KNOWN, BORN BEFORE 1900</div><ol>"+ppl+"</ol>":"")+
+    "<div class='acts hide-s'><button class='btn ghost' onclick='addCompare()'>Compare</button></div>";
+  $("card").style.display="block";$("card").classList.add("on");
+  if(fly&&map){const ll=kind==="t"?[o.x,o.y]:kind==="h"?o.g[0]:null;if(ll)map.flyTo({center:ll,zoom:Math.max(map.getZoom(),kind==="t"?7:5)})}
+}
+function closeCard(){cur=null;$("card").style.display="none";$("card").classList.remove("on")}
+function addCompare(){if(!cur)return;if(!cmp[0])cmp[0]=cur.slice();else{cmp[1]=cmp[0];cmp[0]=cur.slice()}drawTray()}
+function drawTray(){if(!cmp[0]){$("tray").style.display="none";return}$("tray").style.display="block";
+  [0,1].forEach(i=>{const s=cmp[i];if(!s){$("slot"+i).innerHTML="<span style='color:var(--muted)'>Open another place and press Compare</span>";return}
+    const o=findPlace(s[0],s[1]);const tot=o[F].reduce((a,b)=>a+b,0);
+    $("slot"+i).innerHTML="<b>"+(s[0]==="h"?"Around "+(o.n||o.id):o.n)+"</b><br><span style='font:11px var(--mono)'>"+tot+" born 1500 to 1949</span>"+bars(o,s[0],120,26)});
+  $("slot1").insertAdjacentHTML("beforeend",cmp[1]?"<button class='btn ghost' style='margin-top:3px' onclick='cmp=[null,null];drawTray()'>Clear</button>":"")}
+function search(q){
+  const ul=$("sug");ul.innerHTML="";q=q.trim().toLowerCase();if(q.length<2){ul.style.display="none";return}
+  const res=[];D.towns.forEach(t=>{if(t.n.toLowerCase().startsWith(q))res.push([0,t.n,t.k+" · town · "+t.a.reduce((a,b)=>a+b,0)+" born",()=>openCard("t",t.id,true)])});
+  for(const kind of ["t","h"])for(const id in D.people[kind])D.people[kind][id].forEach(p=>{if(res.length<40&&p[0].toLowerCase().includes(q))res.push([1,p[0],"born "+p[1]+" · "+(kind==="t"?(findPlace("t",id)||{}).n:"hexagon"),()=>openCard(kind,id,true)])});
+  res.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));const seen=new Set();
+  res.filter(r=>{const k=r[1]+r[2];if(seen.has(k))return false;seen.add(k);return true}).slice(0,12).forEach(r=>{const li=document.createElement("li");li.tabIndex=0;li.innerHTML=r[1]+" <small>"+r[2]+"</small>";
+    li.onclick=()=>{r[3]();ul.style.display="none";$("q").value=r[1];if(innerWidth<700)$("ctrl").open=false};ul.appendChild(li)});
+  ul.style.display=ul.children.length?"block":"none";
+}
+// ---------- charts
+const tip=$("tip");function tipOn(e,t){tip.textContent=t;tip.style.display="block";tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY+12)+"px"}
+function tipOff(){tip.style.display="none"}
+function svgEl(svg,tag,a,t){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in a)e.setAttribute(k,a[k]);if(t)e.addEventListener("mousemove",ev=>tipOn(ev,t)),e.addEventListener("mouseleave",tipOff);svg.appendChild(e);return e}
+function txt(svg,x,y,s,a){const e=svgEl(svg,"text",Object.assign({x:x,y:y},a||{}));e.textContent=s;return e}
+function lineChart(id,series,opt){const svg=$(id),W=460,H=opt.h||230,L=44,R=10,T=10,B=26;const lg=opt.log;
+  const all=series.flatMap(s=>s.v.concat(s.lo||[],s.hi||[])).filter(v=>v!==null&&v>0);const y0=opt.y0!==undefined?opt.y0:Math.min(...all),y1=opt.y1||Math.max(...all);
+  const fy=v=>lg?T+(H-T-B)*(1-(Math.log(v)-Math.log(y0))/(Math.log(y1)-Math.log(y0))):T+(H-T-B)*(1-(v-y0)/(y1-y0));const fx=k=>L+(W-L-R)*k/8;
+  (opt.ticks||[]).forEach(t=>{svgEl(svg,"line",{x1:L,x2:W-R,y1:fy(t),y2:fy(t),stroke:"var(--rule)","stroke-width":.6});txt(svg,L-6,fy(t)+4,opt.tf?opt.tf(t):t,{"text-anchor":"end"})});
+  for(let k=0;k<9;k+=2)txt(svg,fx(k),H-8,1500+50*k,{"text-anchor":"middle"});
+  series.forEach(s=>{if(s.lo){let p="";for(let k=0;k<9;k++)p+=(k?"L":"M")+fx(k)+" "+fy(s.hi[k]);for(let k=8;k>=0;k--)p+="L"+fx(k)+" "+fy(s.lo[k]);svgEl(svg,"path",{d:p+"Z",fill:"#E6AA57",opacity:.35})}
+    let d="",st=false;s.v.forEach((v,k)=>{if(v===null||v<=0){st=false;return}d+=(st?"L":"M")+fx(k)+" "+fy(v);st=true});svgEl(svg,"path",{d:d,fill:"none",stroke:s.c,"stroke-width":s.w||2});
+    s.v.forEach((v,k)=>{if(v!==null&&v>0)svgEl(svg,"circle",{cx:fx(k),cy:fy(v),r:s.w>2?4:3,fill:s.c},s.name+", born "+plab(k)+": "+(opt.vf?opt.vf(v):v.toFixed(2))+(s.lo?" ("+fmt(s.lo[k])+" to "+fmt(s.hi[k])+")":""))});
+    if(s.label){const k=s.lk!==undefined?s.lk:8;const v=s.v[k];if(v)txt(svg,fx(k)-4,fy(v)-8,s.name,{"text-anchor":"end",class:"lab",fill:s.c})}})}
+function forest(id,rows,opt){const svg=$(id),W=460,L=190,R=14,rh=34,H=rows.length*rh+26;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  const lo=opt.min,hi=opt.max,fx=v=>L+(W-L-R)*(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo));
+  (opt.ticks).forEach(t=>{svgEl(svg,"line",{x1:fx(t),x2:fx(t),y1:4,y2:H-22,stroke:t===opt.null?"var(--muted)":"var(--rule)","stroke-dasharray":t===opt.null?"3 3":"",["stroke-width"]:.8});txt(svg,fx(t),H-6,t,{"text-anchor":"middle"})});
+  rows.forEach((r,i)=>{const y=14+i*rh;const lab=txt(svg,L-8,y+4,r[0],{"text-anchor":"end",class:"lab"});
+    svgEl(svg,"line",{x1:fx(Math.max(lo,r[2])),x2:fx(Math.min(hi,r[3])),y1:y,y2:y,stroke:"var(--fg)","stroke-width":i===opt.main?3:1.6});
+    svgEl(svg,"circle",{cx:fx(r[1]),cy:y,r:i===opt.main?6:4.5,fill:i===opt.main?"#B9502A":"var(--muted)"},r[0]+": "+r[1].toFixed(2)+" ("+r[2].toFixed(2)+" to "+r[3].toFixed(2)+")")})}
+function charts(){const C=D.charts;
+  lineChart("ch_e1",[{name:"All four fields",c:"var(--fg)",w:3,v:C.e1.map(r=>r[0]),lo:C.e1.map(r=>r[1]),hi:C.e1.map(r=>r[2])}].concat(
+    [["science","s","Scientists"],["writer","w","Writers"],["composer","c","Composers"],["inventor","i","Inventors"]].map(f=>({name:f[2],c:FC[f[1]],w:1.4,v:C.e1f[f[0]]}))),
+    {log:true,y0:1,y1:500,ticks:[1,2,5,10,20,50,100,200,500],vf:v=>fmt(v)+"×"});
+  const e=C.ed1;forest("ch_ed1",[["H1 as planned (Wald)",...e.h1],["H1, countries resampled",...e.h1c],["H2: composers / writers",...e.h2]],{min:.5,max:50,ticks:[.5,1,2,5,10,20,50],null:1,main:0});
+  forest("ch_e2",C.e2,{min:.8,max:2.2,ticks:[.8,1,1.25,1.5,2],null:1,main:0});
+  forest("ch_e3",C.e3,{min:1.5,max:60,ticks:[2,5,10,20,50],null:null,main:1});
+  lineChart("ch_e4",[{name:"Composers",c:FC.c,v:C.e4.map(r=>r[0]),label:1,lk:4},{name:"Scientists (matched)",c:FC.s,v:C.e4.map(r=>r[1]),label:1,lk:8}],{y0:.75,y1:1,ticks:[.75,.8,.85,.9,.95,1],vf:v=>v.toFixed(3)});
+  lineChart("ch_w",[["science","s","Scientists"],["writer","w","Writers"],["composer","c","Composers"],["inventor","i","Inventors"]].map(f=>({name:f[2],c:FC[f[1]],v:C.women[f[0]],label:1})),
+    {y0:0,y1:.3,ticks:[0,.1,.2,.3],tf:t=>Math.round(t*100)+"%",vf:v=>(100*v).toFixed(1)+"%"});
+}
+// ---------- table
+let tab="towns",sortK="tot",sortD=-1;
+function fillTable(){const t=$("tbl");let rows,cols;
+  if(tab==="towns"){cols=[["n","Town"],["k","Country"],["tot","Born 1500 to 1949"],["exp","Expected (size, country, period)"],["oe","× expected"],["now","Born "+plab(P)]];
+    rows=D.towns.filter(x=>x.mp&&x.oe&&x.a.reduce((a,b)=>a+b,0)>=10).map(x=>({id:x.id,n:x.n,k:x.k,tot:x[F].reduce((a,b)=>a+b,0),exp:Math.round(x.oe[3]),oe:+x.oe[0].toPrecision(2),now:x[F][P]}));}
+  else{cols=[["n","Country (today)"],["tot","Born 1500 to 1949"],["now","Born "+plab(P)],["rate","Per million residents, "+plab(P)]];
+    rows=D.countries.map(x=>({id:x.id,n:x.n,tot:x[F].reduce((a,b)=>a+b,0),now:x[F][P],rate:x[F][P]>=5&&x.py[P]>0?+(1e6*x[F][P]/x.py[P]).toFixed(2):null}));}
+  rows.sort((a,b)=>{const u=a[sortK],v=b[sortK];if(u===v)return 0;if(u===null)return 1;if(v===null)return -1;return (typeof u==="string"?u.localeCompare(v):u-v)*sortD});
+  t.innerHTML="<thead><tr>"+cols.map(c=>"<th data-k='"+c[0]+"' aria-sort='"+(c[0]===sortK?(sortD>0?"ascending":"descending"):"none")+"'>"+c[1]+"</th>").join("")+"</tr></thead><tbody>"+
+    rows.slice(0,400).map(r=>"<tr data-id='"+r.id+"'>"+cols.map(c=>{const v=r[c[0]];return typeof v==="number"?"<td class='n'>"+(c[0]==="oe"?String(v):v.toLocaleString("en-GB"))+"</td>":"<td>"+(v===null?"–":v)+"</td>"}).join("")+"</tr>").join("")+"</tbody>";
+  t.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=(k==="n"||k==="k")?1:-1}fillTable()});
+  t.querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>{openCard(tab==="towns"?"t":"c",tr.dataset.id,tab==="towns");$("mapwrap").scrollIntoView({behavior:"smooth"})});
+}
+// ---------- map
+function hatchImage(){const c=document.createElement("canvas");c.width=c.height=8;const g=c.getContext("2d");g.strokeStyle="rgba(120,108,88,.75)";g.lineWidth=1;g.beginPath();g.moveTo(0,8);g.lineTo(8,0);g.moveTo(-4,4);g.lineTo(4,-4);g.moveTo(4,12);g.lineTo(12,4);g.stroke();return g.getImageData(0,0,8,8)}
+function initMap(){
+  map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",center:[10,48],zoom:innerWidth<700?2.6:3.6,minZoom:1,maxZoom:12,attributionControl:{compact:true}});
+  window.__map=map;
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+  map.on("load",()=>{
+    const first=(map.getStyle().layers.find(l=>l.type==="symbol")||{}).id;
+    map.addImage("hatch",hatchImage(),{pixelRatio:1});
+    map.addSource("hex",{type:"geojson",data:hexFC()});
+    map.addLayer({id:"hex",type:"fill",source:"hex",filter:[">=",["get","v"],0],paint:{"fill-color":["get","col"],"fill-opacity":["interpolate",["linear"],["zoom"],3,.82,7,.55],"fill-outline-color":"rgba(251,245,228,.6)"}},first);
+    map.addLayer({id:"hexh",type:"fill",source:"hex",filter:["==",["get","v"],-1],paint:{"fill-pattern":"hatch","fill-opacity":.9}},first);
+    map.addSource("centre",{type:"geojson",data:centreFC()});
+    map.addLayer({id:"centre",type:"line",source:"centre",filter:["==",["geometry-type"],"LineString"],paint:{"line-color":"#2B2119","line-width":2.2,"line-dasharray":[2,1]}},first);
+    map.addLayer({id:"centrept",type:"circle",source:"centre",filter:["==",["geometry-type"],"Point"],paint:{"circle-radius":7,"circle-color":"#FBF5E4","circle-stroke-color":"#2B2119","circle-stroke-width":3}},first);
+    map.addSource("towns",{type:"geojson",data:townFC()});
+    map.addLayer({id:"towns",type:"circle",source:"towns",paint:{"circle-color":["get","col"],"circle-stroke-color":"#2B2119","circle-stroke-width":["interpolate",["linear"],["zoom"],2,.5,7,1.2],
+      "circle-radius":["interpolate",["linear"],["zoom"],1,["max",1.4,["*",.35,["sqrt",["get","c"]]]],6,["max",2.2,["*",1.3,["sqrt",["get","c"]]]],10,["max",4.5,["*",2.4,["sqrt",["get","c"]]]]],"circle-opacity":.95},
+      layout:{"circle-sort-key":["get","c"]}},first);
+    map.on("click",e=>{const f=map.queryRenderedFeatures(e.point,{layers:["towns"]});if(f.length){openCard("t",f[0].properties.id,false);return}
+      const h=map.queryRenderedFeatures(e.point,{layers:["hex","hexh"]});if(h.length)openCard("h",h[0].properties.id,false)});
+    ["towns","hex","hexh"].forEach(l=>{map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="")});
+    refresh();
+  });
+}
+function setP(k){P=k;$("slider").value=k;refresh()}
+function bind(){
+  $("slider").oninput=e=>setP(+e.target.value);
+  $("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("play").textContent="▶";return}$("play").textContent="❚❚";if(P>=8)setP(0);
+    timer=setInterval(()=>{if(P>=8){clearInterval(timer);timer=null;$("play").textContent="▶";return}setP(P+1)},1400)};
+  document.querySelectorAll("#fieldseg button").forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll("#fieldseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));refresh()});
+  document.querySelectorAll("#metseg button").forEach(b=>b.onclick=()=>{M=b.dataset.m;document.querySelectorAll("#metseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));refresh()});
+  document.querySelectorAll("#tabseg button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;sortK="tot";sortD=-1;document.querySelectorAll("#tabseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));fillTable()});
+  document.querySelectorAll("#ctrl input[type=checkbox]").forEach(c=>c.onchange=()=>{const v=c.checked?"visible":"none";
+    ({hex:["hex","hexh"],towns:["towns"],centre:["centre","centrept"]})[c.dataset.l].forEach(l=>map.setLayoutProperty(l,"visibility",v))});
+  $("q").oninput=e=>search(e.target.value);
+  $("fs").onclick=()=>{const w=$("mapwrap");if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen();else w.classList.toggle("full")};
+  document.addEventListener("fullscreenchange",()=>setTimeout(()=>map&&map.resize(),150));
+  if(innerWidth<700){$("ctrl").open=false;$("legend").open=false}
+}
+window.openCard=openCard;window.closeCard=closeCard;window.addCompare=addCompare;window.setP=setP;
+fetch("page_data.json").then(r=>r.json()).then(d=>{D=d;bind();charts();legend();$("yr").innerHTML="Born 1850<small>to 1899</small>";fillTable();initMap()});
+</script>
+<script src="https://maps.tristanhotham.com/assets/site-nav.js" defer></script>
+</body>
+</html>
